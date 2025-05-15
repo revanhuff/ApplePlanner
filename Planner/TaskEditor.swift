@@ -18,20 +18,22 @@ struct TaskEditor: View {
     var body: some View {
         
         List {
+            
             HStack {
-                /*
-                Button {
-                    
-                }
-                 */
+                Text("Assignment:")
                 TextField("New Assignment", text: $task.title)
-                    .font(.title2)
             }
-            .padding(.top, 5)
             
-            TextField("Subject", text: $task.subject)
+            HStack{
+                Text("Subject:")
+                TextField("Enter Subject", text: $task.subject)
+            }
             
-            TextField("Notes", text: $task.notes)
+            HStack{
+                Text("Notes:")
+                TextField("Optional", text: $task.notes)
+            }
+            .padding(.bottom, 30)
             
             DatePicker("Date", selection: $task.date, displayedComponents: [.date])
                 .labelsHidden()

@@ -43,7 +43,7 @@ struct TaskList: View {
                     .disabled(plannerData.sortedTasks(period: period).isEmpty)
                 }
             }
-            .navigationTitle("Homework Planner")
+            .navigationTitle("Planner")
             .toolbar{
                 ToolbarItem {
                     Button {
@@ -77,7 +77,14 @@ struct TaskList: View {
                 }
             }
         } detail: {
-            /*@START_MENU_TOKEN@*/Text("Detail")/*@END_MENU_TOKEN@*/
+            ZStack {
+                if let task = selection, let taskBinding =        plannerData.getBindingToTask(task) {
+                    TaskEditor(task: taskBinding)
+                } else {
+                    Text("Select an Assignment")
+                        .foregroundStyle(.secondary)
+                }
+            }
         }
     }
 }

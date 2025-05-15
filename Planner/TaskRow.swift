@@ -18,7 +18,7 @@ struct TaskRow: View {
                     Text(task.title)
                         .fontWeight(.bold)
                     
-                    Text(task.date.formatted(date: .abbreviated, time: .shortened))
+                    Text(task.date.formatted(date: .abbreviated, time: .omitted))
                         .font(.caption2)
                         .foregroundStyle(.secondary)
                 }
