@@ -18,6 +18,7 @@ class PlannerData: ObservableObject
     
     func remove(_ task: Task) {
         tasks.removeAll { $0.id == task.id }
+        save()
     }
     
     func sortedTasks(period: Period) -> Binding<[Task]> {

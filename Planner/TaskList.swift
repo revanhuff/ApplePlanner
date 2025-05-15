@@ -28,7 +28,7 @@ struct TaskList: View {
                                 .swipeActions {
                                     Button(role: .destructive) {
                                         //selection = nil
-                                        //plannerData.remove(task)
+                                        plannerData.remove(task)
                                     } label: {
                                         Label("Delete", systemImage: "trash")
                                     }
