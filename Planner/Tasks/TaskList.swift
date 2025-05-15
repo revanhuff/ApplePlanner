@@ -10,10 +10,15 @@ import SwiftUI
 struct TaskList: View {
     
     @ObservedObject var plannerData: PlannerData
+    @ObservedObject var subjectData: SubjectData
+    
     @State private var isAddingNewTask = false
     @State private var newTask = Task()
     
     @State private var selection: Task?
+    
+    @State private var isAddingNewSubject = false
+    @State private var newSubject = Subject()
     
     var body: some View
     {
@@ -56,7 +61,7 @@ struct TaskList: View {
             }
             .sheet(isPresented: $isAddingNewTask) {
                 NavigationStack {
-                    TaskEditor(task: $newTask, isNew: true)
+                    TaskEditor(task: $newTask, isNew: true, subjectData: subjectData)
                         .toolbar {
                             ToolbarItem(placement: .cancellationAction) {
                                 Button("Cancel"){
@@ -77,18 +82,24 @@ struct TaskList: View {
                 }
             }
         } detail: {
+            
             ZStack {
                 if let task = selection, let taskBinding =        plannerData.getBindingToTask(task) {
-                    TaskEditor(task: taskBinding)
+                    TaskEditor(task: taskBinding, subjectData: subjectData)
                 } else {
                     Text("Select an Assignment")
                         .foregroundStyle(.secondary)
                 }
             }
+            
+            
+            //SubjectViewer(subjectData: subjectData)
+
+            
         }
     }
 }
 
 #Preview {
-    TaskList(plannerData: PlannerData())
+    TaskList(plannerData: PlannerData(), subjectData:  SubjectData())
 }

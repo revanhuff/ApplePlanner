@@ -1,0 +1,83 @@
+//
+//  TaskEditor.swift
+//  Planner
+//
+//  Created by Evan Huff on 5/14/25.
+//
+
+import SwiftUI
+
+struct TaskEditor: View {
+    @Binding var task: Task
+    @State var isNew = false
+    
+    @Environment(\.dismiss) private var dismiss
+    @FocusState var focusedTask: EventTask?
+    @State private var isAddingSubject = false
+    
+    @ObservedObject var subjectData: SubjectData
+    
+    var body: some View {
+        
+        List {
+            
+            HStack {
+                Text("Assignment:")
+                TextField("New Assignment", text: $task.title)
+            }
+            
+            VStack(alignment: .leading, spacing: 0) {
+                HStack{
+                    //Text("Subject:")
+                    //TextField("Enter Subject", text: $task.subject)
+                    Picker("Subject", selection: $task.subject) {
+                        ForEach(subjectData.subjects.map(\.name), id: \.self) { name in
+                            Text(name).tag(name)
+                        }
+                    }
+                    
+                    Button{
+                        isAddingSubject = true
+                    }label: {
+                        Image(systemName: "slider.horizontal.3")
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            .listRowSeparator(.visible)
+            
+
+            
+            
+            HStack{
+                Text("Notes:")
+                TextField("Optional", text: $task.notes)
+            }
+            .padding(.bottom, 30)
+            
+            DatePicker("Date", selection: $task.date, displayedComponents: [.date])
+                .labelsHidden()
+                .listRowSeparator(.hidden)
+                .datePickerStyle(GraphicalDatePickerStyle())
+        }
+        .sheet(isPresented: $isAddingSubject) {
+           SubjectViewer(subjectData: subjectData)
+                .onDisappear{
+                    isAddingSubject = false
+                }
+        }
+        
+        /*
+        #if os(iOS)
+        .navigationBarTitleDisplayMode(.inline)
+        #endif
+        .sheet(isPresented: $isAddingSubject) {
+            //SymbolPicker(task: $task)
+        }*/
+    }
+}
+
+#Preview {
+    TaskEditor(task: .constant(Task()), isNew: true, subjectData: SubjectData())
+        .environmentObject(PlannerData())
+}

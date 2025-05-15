@@ -11,16 +11,15 @@ import SwiftUI
 struct PlannerApp: App {
     
     @StateObject private var plannerData = PlannerData()
+    @StateObject private var subjectData = SubjectData()
     
     var body: some Scene {
         WindowGroup {
-            TaskList(plannerData: plannerData)
-                .task {
-                    plannerData.load()
-                }
-                .onChange(of: plannerData.tasks) {
-                    plannerData.save()
-                }
+            TaskList(plannerData: plannerData, subjectData: subjectData)
+                .task { plannerData.load() }
+                .onChange(of: plannerData.tasks) { plannerData.save() }
+                .task { subjectData.load() }
+                .onChange(of: subjectData.subjects) { subjectData.save() }
         }
     }
 }
