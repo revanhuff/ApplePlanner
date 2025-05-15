@@ -51,7 +51,13 @@ class PlannerData: ObservableObject
     }
     
     private static func getTasksFileURL() throws -> URL {
-        FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("tasks.data")
+        //FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("tasks.data")
+        guard let iCloudURL = FileManager.default.url(forUbiquityContainerIdentifier: "iCloud.com.astra463.Planner") else {
+            throw NSError(domain: "iCloudUnavailable", code: 1, userInfo: [NSLocalizedDescriptionKey: "iCloud not available"])
+        }
+        let documentsURL = iCloudURL.appendingPathComponent("Documents")
+        try FileManager.default.createDirectory(at: documentsURL, withIntermediateDirectories: true)
+        return documentsURL.appendingPathComponent("tasks.data")
     }
     
     func load() {
@@ -72,7 +78,7 @@ class PlannerData: ObservableObject
             try data.write(to: fileURL, options: [.atomic, .completeFileProtection])
             print("Tasks saved")
         } catch {
-            print("Unable to save")
+            print("Unable to save. Error: \(error)")
         }
     }
     
