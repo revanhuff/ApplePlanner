@@ -23,7 +23,8 @@ struct TaskRow: View {
                         .foregroundStyle(.secondary)
                 }
             } icon: {
-                //Image(systemName: )
+                Image(systemName: task.symbol)
+                    .foregroundColor(Color(task.color))
             }
         }
     }

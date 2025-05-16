@@ -22,6 +22,8 @@ struct TaskEditor: View {
         List {
             
             HStack {
+                //Image(systemName: task.symbol)
+                    //.foregroundColor(Color(task.color))
                 Text("Assignment:")
                 TextField("New Assignment", text: $task.title)
             }
@@ -30,7 +32,15 @@ struct TaskEditor: View {
                 HStack{
                     //Text("Subject:")
                     //TextField("Enter Subject", text: $task.subject)
-                    Picker("Subject", selection: $task.subject) {
+                    Picker("Subject", selection: Binding(
+                        get: { task.subject },
+                        set: { newSubjectName in
+                            task.subject = newSubjectName
+                            if let matchedSubject = subjectData.subjects.first(where: { $0.name == newSubjectName }) {
+                                task.symbol = matchedSubject.symbol
+                                task.color = matchedSubject.color
+                            }
+                        })) {
                         ForEach(subjectData.subjects.map(\.name), id: \.self) { name in
                             Text(name).tag(name)
                         }

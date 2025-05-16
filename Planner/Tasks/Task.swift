@@ -13,7 +13,8 @@ struct Task: Identifiable, Hashable, Codable
 
     var title = ""
     var subject = ""
-    var subjectIcon = Subject.example.symbol
+    var symbol : String = SubjectSymbols.randomName()
+    var color: RGBAColor = ColorOptions.random().rgbaColor
     var date = Date.now
     var notes = ""
     
