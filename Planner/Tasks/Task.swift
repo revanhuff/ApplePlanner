@@ -18,6 +18,11 @@ struct Task: Identifiable, Hashable, Codable
     var date = Date.now
     var notes = ""
     
+    //Extra variables that could be used later
+    var notifyMe: Bool = false
+    var urgent: Bool = false
+    var status: String = ""
+    
     
     var period: Period
     {
