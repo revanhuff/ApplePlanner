@@ -24,14 +24,21 @@ struct SubjectViewer: View {
             
             List(selection: $selection) {
                 ForEach(subjectData.subjects) { subject in
-                    Text(subject.name)
-                        .swipeActions {
-                            Button(role: .destructive) {
-                                subjectData.remove(subject)
-                            } label: {
-                                Label("Delete", systemImage: "trash")
+                    Label {
+                        Text(subject.name)
+                            .swipeActions {
+                                Button(role: .destructive) {
+                                    subjectData.remove(subject)
+                                } label: {
+                                    Label("Delete", systemImage: "trash")
+                                }
                             }
-                        }
+                    } icon: {
+                        Image(systemName: subject.symbol)
+                            .foregroundStyle(Color(subject.color))
+                            .padding(.trailing, 15)
+                    }
+                    
                 }
             }
             .toolbar {

@@ -13,6 +13,7 @@ struct Task: Identifiable, Hashable, Codable
 
     var title = ""
     var subject = ""
+    var subjectIcon = Subject.example.symbol
     var date = Date.now
     var notes = ""
     

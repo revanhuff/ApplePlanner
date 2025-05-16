@@ -12,22 +12,22 @@ struct SubjectEditor: View {
     @State var isNew = false
     
     @Environment(\.dismiss) private var dismiss
-    @State private var isPickingSymbol = false //Maybe add symbol picking later
+    @State private var isPickingSymbol = false
     
     
     var body: some View {
-        List {
-            TextField("Enter Subject name", text: $subject.name)
+        NavigationStack {
+            VStack() {
+                List{
+                    TextField("Enter Subject name", text: $subject.name)
+                    
+                }
+                .frame(height: 80)
+                
+                SymbolPicker(subject: $subject)
+                
+            }
         }
-        
-        
-        #if os(iOS)
-        .navigationBarTitleDisplayMode(.inline)
-        #endif
-        .sheet(isPresented: $isPickingSymbol) {
-            //SymbolPicker(task: $task)
-        }
-        
     }
 }
 
