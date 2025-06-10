@@ -84,8 +84,11 @@ struct TaskList: View {
         } detail: {
             
             ZStack {
-                if let task = selection, let taskBinding =        plannerData.getBindingToTask(task) {
+                if let task = selection, let taskBinding = plannerData.getBindingToTask(task) {
                     TaskEditor(task: taskBinding, subjectData: subjectData)
+                        .onDisappear {
+                            plannerData.update(taskBinding.wrappedValue)
+                        }
                 } else {
                     Text("Select an Assignment")
                         .foregroundStyle(.secondary)
@@ -103,3 +106,4 @@ struct TaskList: View {
 #Preview {
     TaskList(plannerData: PlannerData(), subjectData:  SubjectData())
 }
+

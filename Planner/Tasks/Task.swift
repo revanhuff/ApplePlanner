@@ -17,6 +17,12 @@ struct Task: Identifiable, Hashable, Codable
     var color: RGBAColor = ColorOptions.random().rgbaColor
     var date = Date.now
     var notes = ""
+    var notify1Hour: Bool = false
+    var notify2Hour: Bool = false
+    var notify1Day: Bool = false
+    var notify2Day: Bool = false
+    var notify1Week: Bool = false
+    
     
     //Extra variables that could be used later
     var notifyMe: Bool = false

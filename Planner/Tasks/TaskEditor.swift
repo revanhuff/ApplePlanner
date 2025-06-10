@@ -65,10 +65,28 @@ struct TaskEditor: View {
             }
             .padding(.bottom, 30)
             
-            DatePicker("Date", selection: $task.date, displayedComponents: [.date])
+            DatePicker("Date", selection: $task.date/*, displayedComponents: [.date, .time]*/)
                 .labelsHidden()
                 .listRowSeparator(.hidden)
-                .datePickerStyle(GraphicalDatePickerStyle())
+                //.datePickerStyle(GraphicalDatePickerStyle())
+            
+            Toggle(isOn: $task.notify1Hour) {
+                Text("Notify 1 Hour Before")
+            }
+            
+            Toggle(isOn: $task.notify2Hour) {
+                Text("Notify 2 Hours Before")
+            }
+            Toggle(isOn: $task.notify1Day) {
+                Text("Notify 1 Day Before")
+            }
+            Toggle(isOn: $task.notify2Day) {
+                Text("Notify 2 Days Before")
+            }
+            Toggle(isOn: $task.notify1Week) {
+                Text("Notify 1 Week Before")
+            }
+            
         }
         .sheet(isPresented: $isAddingSubject) {
            SubjectViewer(subjectData: subjectData)
@@ -91,3 +109,4 @@ struct TaskEditor: View {
     TaskEditor(task: .constant(Task()), isNew: true, subjectData: SubjectData())
         .environmentObject(PlannerData())
 }
+

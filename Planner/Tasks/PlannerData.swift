@@ -6,17 +6,147 @@
 //
 
 import SwiftUI
+import UserNotifications
+
 
 class PlannerData: ObservableObject
 {
     @Published var tasks: [Task] = []
     
+    init() {
+        let center = UNUserNotificationCenter.current()
+        center.requestAuthorization(options: [.alert, .badge, .sound]) { granted, error in
+            
+        }
+    }
+    
+    private func notificationIdentifiers(for task: Task) -> [String] {
+        var ids: [String] = []
+        if task.notify1Hour { ids.append("task-\(task.id)-1hour") }
+        if task.notify2Hour { ids.append("task-\(task.id)-2hour") }
+        if task.notify1Day { ids.append("task-\(task.id)-1day") }
+        if task.notify2Day { ids.append("task-\(task.id)-2day") }
+        if task.notify1Week { ids.append("task-\(task.id)-1week") }
+        return ids
+    }
     
     func add(_ task: Task){
         tasks.append(task)
+        
+        //Check all notification booleans and add it to the notification queue
+        if(task.notify1Hour)
+        {
+            let newDate:Date = task.date.addingTimeInterval(-3600)
+            //let newDate:Date = task.date.addingTimeInterval(-60)
+            let title = "Task Due In 1 Hour"
+            let body = task.title
+            
+            scheduleNotification(identifier: "task-\(task.id)-1hour", title: title, body: body, date: newDate)
+        }
+        if(task.notify2Hour)
+        {
+            let newDate:Date = task.date.addingTimeInterval(-7200)
+            let title = "Task Due In 2 Hours"
+            let body = task.title
+            
+            scheduleNotification(identifier: "task-\(task.id)-2hour", title: title, body: body, date: newDate)
+        }
+        if(task.notify1Day)
+        {
+            let newDateBeforeTimeChange = task.date.addingTimeInterval(-86400)
+            let calendar = Calendar.current
+            var components = calendar.dateComponents([.year, .month, .day], from: newDateBeforeTimeChange)
+            let newDate = calendar.date(from: components)!
+            
+            let title = "Task Due In 1 Day"
+            let body = task.title
+            
+            scheduleNotification(identifier: "task-\(task.id)-1day", title: title, body: body, date: newDate)
+        }
+        if(task.notify2Day)
+        {
+            let newDateBeforeTimeChange = task.date.addingTimeInterval(-86400 * 2)
+            let calendar = Calendar.current
+            var components = calendar.dateComponents([.year, .month, .day], from: newDateBeforeTimeChange)
+            let newDate = calendar.date(from: components)!
+            
+            let title = "Task Due In 1 Day"
+            let body = task.title
+            
+            scheduleNotification(identifier: "task-\(task.id)-2day", title: title, body: body, date: newDate)
+        }
+        if(task.notify1Week)
+        {
+            let newDateBeforeTimeChange = task.date.addingTimeInterval(-86400 * 7)
+            let calendar = Calendar.current
+            var components = calendar.dateComponents([.year, .month, .day], from: newDateBeforeTimeChange)
+            let newDate = calendar.date(from: components)!
+            
+            let title = "Task Due In 1 Day"
+            let body = task.title
+            
+            scheduleNotification(identifier: "task-\(task.id)-1week", title: title, body: body, date: newDate)
+        }
+        
+    }
+    
+    func update(_ task: Task) {
+        // Remove any previously scheduled notifications for this task
+        let ids = notificationIdentifiers(for: task)
+        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: ids)
+        
+        // Update the task in the array
+        if let index = tasks.firstIndex(where: { $0.id == task.id }) {
+            tasks[index] = task
+        }
+        
+        // Reschedule notifications for the updated task
+        if task.notify1Hour {
+            let newDate = task.date.addingTimeInterval(-3600)
+            let title = "Task Due In 1 Hour"
+            let body = task.title
+            scheduleNotification(identifier: "task-\(task.id)-1hour", title: title, body: body, date: newDate)
+        }
+        if task.notify2Hour {
+            let newDate = task.date.addingTimeInterval(-7200)
+            let title = "Task Due In 2 Hours"
+            let body = task.title
+            scheduleNotification(identifier: "task-\(task.id)-2hour", title: title, body: body, date: newDate)
+        }
+        if task.notify1Day {
+            let newDateBeforeTimeChange = task.date.addingTimeInterval(-86400)
+            let calendar = Calendar.current
+            var components = calendar.dateComponents([.year, .month, .day], from: newDateBeforeTimeChange)
+            let newDate = calendar.date(from: components)!
+            let title = "Task Due In 1 Day"
+            let body = task.title
+            scheduleNotification(identifier: "task-\(task.id)-1day", title: title, body: body, date: newDate)
+        }
+        if task.notify2Day {
+            let newDateBeforeTimeChange = task.date.addingTimeInterval(-86400 * 2)
+            let calendar = Calendar.current
+            var components = calendar.dateComponents([.year, .month, .day], from: newDateBeforeTimeChange)
+            let newDate = calendar.date(from: components)!
+            let title = "Task Due In 2 Days"
+            let body = task.title
+            scheduleNotification(identifier: "task-\(task.id)-2day", title: title, body: body, date: newDate)
+        }
+        if task.notify1Week {
+            let newDateBeforeTimeChange = task.date.addingTimeInterval(-86400 * 7)
+            let calendar = Calendar.current
+            var components = calendar.dateComponents([.year, .month, .day], from: newDateBeforeTimeChange)
+            let newDate = calendar.date(from: components)!
+            let title = "Task Due In 1 Week"
+            let body = task.title
+            scheduleNotification(identifier: "task-\(task.id)-1week", title: title, body: body, date: newDate)
+        }
+        
+        save()
     }
     
     func remove(_ task: Task) {
+        let ids = notificationIdentifiers(for: task)
+        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: ids)
         tasks.removeAll { $0.id == task.id }
         save()
     }
@@ -68,7 +198,7 @@ class PlannerData: ObservableObject
             tasks = try JSONDecoder().decode([Task].self, from: data)
             print("Tasks loaded: \(tasks.count)")
         } catch {
-            print("Failed to load from file. Backup data used")
+            print("Failed to load from file. Backup data used \(error)")
         }
     }
     
@@ -80,6 +210,80 @@ class PlannerData: ObservableObject
             print("Tasks saved")
         } catch {
             print("Unable to save. Error: \(error)")
+        }
+    }
+    
+    
+    func scheduleNotification(identifier: String, title: String, body: String, date: Date) {
+        let content = UNMutableNotificationContent()
+        content.title = title
+        content.body = body
+        content.sound = .default
+        
+        let calendar = Calendar.current
+        let components = calendar.dateComponents([.year, .month, .day, .hour, .minute, .second], from: date)
+        
+        let trigger = UNCalendarNotificationTrigger(dateMatching: components, repeats: false)
+        
+        let request = UNNotificationRequest(identifier: identifier, content: content, trigger: trigger)
+        
+        UNUserNotificationCenter.current().add(request) { error in
+            if let error = error {
+                print("Error scheduling notification: \(error)")
+            }
+        }
+        
+        
+        
+    }
+    
+    /// Removes and reschedules notifications for all tasks in the planner.
+    public func rescheduleAllNotifications() {
+        let center = UNUserNotificationCenter.current()
+        // Remove all existing task-related notifications
+        let allIds = tasks.flatMap { notificationIdentifiers(for: $0) }
+        center.removePendingNotificationRequests(withIdentifiers: allIds)
+        // Reschedule notifications for each task
+        for task in tasks {
+            if task.notify1Hour {
+                let newDate = task.date.addingTimeInterval(-3600)
+                let title = "Task Due In 1 Hour"
+                let body = task.title
+                scheduleNotification(identifier: "task-\(task.id)-1hour", title: title, body: body, date: newDate)
+            }
+            if task.notify2Hour {
+                let newDate = task.date.addingTimeInterval(-7200)
+                let title = "Task Due In 2 Hours"
+                let body = task.title
+                scheduleNotification(identifier: "task-\(task.id)-2hour", title: title, body: body, date: newDate)
+            }
+            if task.notify1Day {
+                let newDateBeforeTimeChange = task.date.addingTimeInterval(-86400)
+                let calendar = Calendar.current
+                var components = calendar.dateComponents([.year, .month, .day], from: newDateBeforeTimeChange)
+                let newDate = calendar.date(from: components)!
+                let title = "Task Due In 1 Day"
+                let body = task.title
+                scheduleNotification(identifier: "task-\(task.id)-1day", title: title, body: body, date: newDate)
+            }
+            if task.notify2Day {
+                let newDateBeforeTimeChange = task.date.addingTimeInterval(-86400 * 2)
+                let calendar = Calendar.current
+                var components = calendar.dateComponents([.year, .month, .day], from: newDateBeforeTimeChange)
+                let newDate = calendar.date(from: components)!
+                let title = "Task Due In 2 Days"
+                let body = task.title
+                scheduleNotification(identifier: "task-\(task.id)-2day", title: title, body: body, date: newDate)
+            }
+            if task.notify1Week {
+                let newDateBeforeTimeChange = task.date.addingTimeInterval(-86400 * 7)
+                let calendar = Calendar.current
+                var components = calendar.dateComponents([.year, .month, .day], from: newDateBeforeTimeChange)
+                let newDate = calendar.date(from: components)!
+                let title = "Task Due In 1 Week"
+                let body = task.title
+                scheduleNotification(identifier: "task-\(task.id)-1week", title: title, body: body, date: newDate)
+            }
         }
     }
     
@@ -119,3 +323,4 @@ extension Date {
         return hourRange.end
     }
 }
+
