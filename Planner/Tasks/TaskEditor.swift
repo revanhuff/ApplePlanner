@@ -98,6 +98,15 @@ struct TaskEditor: View {
             if task.status.isEmpty {
                 task.status = "Not Started"
             }
+            // If the date is not set or we're adding a new task, default to today at 11:59 PM
+            if isNew || Calendar.current.isDateInToday(task.date) == false {
+                var components = Calendar.current.dateComponents([.year, .month, .day], from: Date())
+                components.hour = 23
+                components.minute = 59
+                if let newDate = Calendar.current.date(from: components) {
+                    task.date = newDate
+                }
+            }
         }
         .sheet(isPresented: $isAddingSubject) {
            SubjectViewer(subjectData: subjectData)
