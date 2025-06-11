@@ -23,16 +23,24 @@ struct TaskList: View {
     var body: some View
     {
         NavigationSplitView {
+            
+            let incompleteTasksByPeriod: [Period: [Task]] = {
+                var dict: [Period: [Task]] = [:]
+                for period in Period.allCases {
+                    dict[period] = plannerData.tasks.filter { $0.period == period && $0.status != "Complete" }.sorted { $0.date < $1.date }
+                }
+                return dict
+            }()
+            let completeTasks = plannerData.tasks.filter { $0.status == "Complete" }.sorted { $0.date < $1.date }
+            
             List(selection: $selection) {
                 ForEach(Period.allCases) { period in
                     Section(content: {
-                        ForEach(plannerData.sortedTasks(period: period)) {
-                            $task in
+                        ForEach(incompleteTasksByPeriod[period] ?? [], id: \.id) { task in
                             TaskRow(task: task)
                                 .tag(task)
                                 .swipeActions {
                                     Button(role: .destructive) {
-                                        //selection = nil
                                         plannerData.remove(task)
                                     } label: {
                                         Label("Delete", systemImage: "trash")
@@ -45,7 +53,22 @@ struct TaskList: View {
                             .foregroundColor(.secondary)
                             .fontWeight(.bold)
                     })
-                    .disabled(plannerData.sortedTasks(period: period).isEmpty)
+                    .disabled((incompleteTasksByPeriod[period] ?? []).isEmpty)
+                }
+                if !completeTasks.isEmpty {
+                    Section(header: Text("Complete").font(.callout).foregroundColor(.secondary).fontWeight(.bold)) {
+                        ForEach(completeTasks, id: \.id) { task in
+                            TaskRow(task: task)
+                                .tag(task)
+                                .swipeActions {
+                                    Button(role: .destructive) {
+                                        plannerData.remove(task)
+                                    } label: {
+                                        Label("Delete", systemImage: "trash")
+                                    }
+                                }
+                        }
+                    }
                 }
             }
             .navigationTitle("Planner")

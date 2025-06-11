@@ -65,6 +65,12 @@ struct TaskEditor: View {
             }
             .padding(.bottom, 30)
             
+            Picker("Status", selection: $task.status) {
+                Text("Not Started").tag("Not Started")
+                Text("In Progress").tag("In Progress")
+                Text("Complete").tag("Complete")
+            }
+            
             DatePicker("Date", selection: $task.date/*, displayedComponents: [.date, .time]*/)
                 .labelsHidden()
                 .listRowSeparator(.hidden)
@@ -87,6 +93,11 @@ struct TaskEditor: View {
                 Text("Notify 1 Week Before")
             }
             
+        }
+        .onAppear {
+            if task.status.isEmpty {
+                task.status = "Not Started"
+            }
         }
         .sheet(isPresented: $isAddingSubject) {
            SubjectViewer(subjectData: subjectData)
