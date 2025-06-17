@@ -56,6 +56,9 @@ class PlannerData: ObservableObject
             let newDateBeforeTimeChange = task.date.addingTimeInterval(-86400)
             let calendar = Calendar.current
             var components = calendar.dateComponents([.year, .month, .day], from: newDateBeforeTimeChange)
+            components.hour = 12
+            components.minute = 0
+            components.second = 0
             let newDate = calendar.date(from: components)!
             
             let title = "Task Due In 1 Day"
@@ -68,6 +71,9 @@ class PlannerData: ObservableObject
             let newDateBeforeTimeChange = task.date.addingTimeInterval(-86400 * 2)
             let calendar = Calendar.current
             var components = calendar.dateComponents([.year, .month, .day], from: newDateBeforeTimeChange)
+            components.hour = 12
+            components.minute = 0
+            components.second = 0
             let newDate = calendar.date(from: components)!
             
             let title = "Task Due In 1 Day"
@@ -80,6 +86,9 @@ class PlannerData: ObservableObject
             let newDateBeforeTimeChange = task.date.addingTimeInterval(-86400 * 7)
             let calendar = Calendar.current
             var components = calendar.dateComponents([.year, .month, .day], from: newDateBeforeTimeChange)
+            components.hour = 12
+            components.minute = 0
+            components.second = 0
             let newDate = calendar.date(from: components)!
             
             let title = "Task Due In 1 Day"
@@ -117,6 +126,9 @@ class PlannerData: ObservableObject
             let newDateBeforeTimeChange = task.date.addingTimeInterval(-86400)
             let calendar = Calendar.current
             var components = calendar.dateComponents([.year, .month, .day], from: newDateBeforeTimeChange)
+            components.hour = 12
+            components.minute = 0
+            components.second = 0
             let newDate = calendar.date(from: components)!
             let title = "Task Due In 1 Day"
             let body = task.title
@@ -126,6 +138,9 @@ class PlannerData: ObservableObject
             let newDateBeforeTimeChange = task.date.addingTimeInterval(-86400 * 2)
             let calendar = Calendar.current
             var components = calendar.dateComponents([.year, .month, .day], from: newDateBeforeTimeChange)
+            components.hour = 12
+            components.minute = 0
+            components.second = 0
             let newDate = calendar.date(from: components)!
             let title = "Task Due In 2 Days"
             let body = task.title
@@ -135,6 +150,9 @@ class PlannerData: ObservableObject
             let newDateBeforeTimeChange = task.date.addingTimeInterval(-86400 * 7)
             let calendar = Calendar.current
             var components = calendar.dateComponents([.year, .month, .day], from: newDateBeforeTimeChange)
+            components.hour = 12
+            components.minute = 0
+            components.second = 0
             let newDate = calendar.date(from: components)!
             let title = "Task Due In 1 Week"
             let body = task.title
@@ -261,6 +279,9 @@ class PlannerData: ObservableObject
                 let newDateBeforeTimeChange = task.date.addingTimeInterval(-86400)
                 let calendar = Calendar.current
                 var components = calendar.dateComponents([.year, .month, .day], from: newDateBeforeTimeChange)
+                components.hour = 12
+                components.minute = 0
+                components.second = 0
                 let newDate = calendar.date(from: components)!
                 let title = "Task Due In 1 Day"
                 let body = task.title
@@ -270,6 +291,9 @@ class PlannerData: ObservableObject
                 let newDateBeforeTimeChange = task.date.addingTimeInterval(-86400 * 2)
                 let calendar = Calendar.current
                 var components = calendar.dateComponents([.year, .month, .day], from: newDateBeforeTimeChange)
+                components.hour = 12
+                components.minute = 0
+                components.second = 0
                 let newDate = calendar.date(from: components)!
                 let title = "Task Due In 2 Days"
                 let body = task.title
@@ -279,6 +303,9 @@ class PlannerData: ObservableObject
                 let newDateBeforeTimeChange = task.date.addingTimeInterval(-86400 * 7)
                 let calendar = Calendar.current
                 var components = calendar.dateComponents([.year, .month, .day], from: newDateBeforeTimeChange)
+                components.hour = 12
+                components.minute = 0
+                components.second = 0
                 let newDate = calendar.date(from: components)!
                 let title = "Task Due In 1 Week"
                 let body = task.title
