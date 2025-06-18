@@ -7,7 +7,6 @@
 
 import SwiftUI
 
-// After saving tasks, reschedule all related notifications to keep them up to date.
 
 @main
 struct PlannerApp: App {
@@ -17,14 +16,9 @@ struct PlannerApp: App {
     
     var body: some Scene {
         WindowGroup {
-            TaskList(plannerData: plannerData, subjectData: subjectData)
+            MainView(plannerData: plannerData, subjectData: subjectData)
                 .task { plannerData.load() }
-                .onChange(of: plannerData.tasks) {
-                    plannerData.save()
-                    plannerData.rescheduleAllNotifications()
-                }
                 .task { subjectData.load() }
-                .onChange(of: subjectData.subjects) { subjectData.save() }
         }
     }
 }

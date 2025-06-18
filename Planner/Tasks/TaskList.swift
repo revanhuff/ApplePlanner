@@ -22,107 +22,127 @@ struct TaskList: View {
     
     var body: some View
     {
-        NavigationSplitView {
+        ZStack {
             
-            let incompleteTasksByPeriod: [Period: [Task]] = {
-                var dict: [Period: [Task]] = [:]
-                for period in Period.allCases {
-                    dict[period] = plannerData.tasks.filter { $0.period == period && $0.status != "Complete" }.sorted { $0.date < $1.date }
-                }
-                return dict
-            }()
-            let completeTasks = plannerData.tasks.filter { $0.status == "Complete" }.sorted { $0.date < $1.date }
+//            Color.white
+//                .ignoresSafeArea(.all)
+//                .fbmWarpingShader()
             
-            List(selection: $selection) {
-                ForEach(Period.allCases) { period in
-                    Section(content: {
-                        ForEach(incompleteTasksByPeriod[period] ?? [], id: \.id) { task in
-                            TaskRow(task: task)
-                                .tag(task)
-                                .swipeActions {
-                                    Button(role: .destructive) {
-                                        plannerData.remove(task)
-                                    } label: {
-                                        Label("Delete", systemImage: "trash")
-                                    }
-                                }
+            NavigationSplitView {
+                
+                ZStack {
+                    Color.white
+                        .ignoresSafeArea(.all)
+                        .fbmWarpingShader()
+                    
+                    let incompleteTasksByPeriod: [Period: [Task]] = {
+                        var dict: [Period: [Task]] = [:]
+                        for period in Period.allCases {
+                            dict[period] = plannerData.tasks.filter { $0.period == period && $0.status != "Complete" }.sorted { $0.date < $1.date }
                         }
-                    }, header: {
-                        Text(period.name)
-                            .font(.callout)
-                            .foregroundColor(.secondary)
-                            .fontWeight(.bold)
-                    })
-                    .disabled((incompleteTasksByPeriod[period] ?? []).isEmpty)
-                }
-                if !completeTasks.isEmpty {
-                    Section(header: Text("Complete").font(.callout).foregroundColor(.secondary).fontWeight(.bold)) {
-                        ForEach(completeTasks, id: \.id) { task in
-                            TaskRow(task: task)
-                                .tag(task)
-                                .swipeActions {
-                                    Button(role: .destructive) {
-                                        plannerData.remove(task)
-                                    } label: {
-                                        Label("Delete", systemImage: "trash")
+                        return dict
+                    }()
+                    let completeTasks = plannerData.tasks.filter { $0.status == "Complete" }.sorted { $0.date < $1.date }
+                    
+                    List(selection: $selection) {
+                        ForEach(Period.allCases) { period in
+                            Section(content: {
+                                ForEach(incompleteTasksByPeriod[period] ?? [], id: \.id) { task in
+                                    TaskRow(task: task)
+                                        .tag(task)
+                                        .swipeActions {
+                                            Button(role: .destructive) {
+                                                plannerData.remove(task)
+                                            } label: {
+                                                Label("Delete", systemImage: "trash")
+                                            }
+                                        }
+                                }
+                            }, header: {
+                                Text(period.name)
+                                    .font(.callout)
+                                    .foregroundColor(.secondary)
+                                    .fontWeight(.bold)
+                            })
+                            .disabled((incompleteTasksByPeriod[period] ?? []).isEmpty)
+                        }
+                        if !completeTasks.isEmpty {
+                            Section(header: Text("Complete").font(.callout).foregroundColor(.secondary).fontWeight(.bold)) {
+                                ForEach(completeTasks, id: \.id) { task in
+                                    TaskRow(task: task)
+                                        .tag(task)
+                                        .swipeActions {
+                                            Button(role: .destructive) {
+                                                plannerData.remove(task)
+                                            } label: {
+                                                Label("Delete", systemImage: "trash")
+                                            }
+                                        }
+                                }
+                            }
+                        }
+                    }
+                    .scrollContentBackground(.hidden)
+                    .background(Color.clear)
+                    .toolbar{
+                        ToolbarItem {
+                            Button {
+                                newTask = Task()
+                                isAddingNewTask = true
+                            } label: {
+                                Image(systemName: "plus")
+                            }
+                        }
+                    }
+                    .sheet(isPresented: $isAddingNewTask) {
+                        NavigationStack {
+                            TaskEditor(task: $newTask, isNew: true, subjectData: subjectData)
+                                .toolbar {
+                                    ToolbarItem(placement: .cancellationAction) {
+                                        Button("Cancel"){
+                                            isAddingNewTask = false
+                                        }
+                                    }
+                                    ToolbarItem {
+                                        Button {
+                                            plannerData.add(newTask)
+                                            isAddingNewTask = false
+                                        } label: {
+                                            Text("Add")
+                                        }
+                                        .disabled(newTask.title.isEmpty)
+                                        .disabled(newTask.subject.isEmpty)
                                     }
                                 }
                         }
                     }
                 }
-            }
-            .navigationTitle("Planner")
-            .toolbar{
-                ToolbarItem {
-                    Button {
-                        newTask = Task()
-                        isAddingNewTask = true
-                    } label: {
-                        Image(systemName: "plus")
+                .background(Color.clear)
+                .navigationTitle("Planner")
+            } detail: {
+                
+                ZStack {
+                    Color.white
+                        .ignoresSafeArea(.all)
+                        .fbmWarpingShader()
+                    
+                    ZStack {
+                        if let task = selection, let taskBinding = plannerData.getBindingToTask(task) {
+                            TaskEditor(task: taskBinding, subjectData: subjectData)
+                                .onDisappear {
+                                    plannerData.update(taskBinding.wrappedValue)
+                                }
+                        } else {
+                            Text("Select an Assignment")
+                                .foregroundStyle(.secondary)
+                        }
                     }
+                    //.SubjectViewer(subjectData: subjectData)
                 }
+                .background(Color.clear)
             }
-            .sheet(isPresented: $isAddingNewTask) {
-                NavigationStack {
-                    TaskEditor(task: $newTask, isNew: true, subjectData: subjectData)
-                        .toolbar {
-                            ToolbarItem(placement: .cancellationAction) {
-                                Button("Cancel"){
-                                    isAddingNewTask = false
-                                }
-                            }
-                            ToolbarItem {
-                                Button {
-                                    plannerData.add(newTask)
-                                    isAddingNewTask = false
-                                } label: {
-                                    Text("Add")
-                                }
-                                .disabled(newTask.title.isEmpty)
-                                .disabled(newTask.subject.isEmpty)
-                            }
-                        }
-                }
-            }
-        } detail: {
-            
-            ZStack {
-                if let task = selection, let taskBinding = plannerData.getBindingToTask(task) {
-                    TaskEditor(task: taskBinding, subjectData: subjectData)
-                        .onDisappear {
-                            plannerData.update(taskBinding.wrappedValue)
-                        }
-                } else {
-                    Text("Select an Assignment")
-                        .foregroundStyle(.secondary)
-                }
-            }
-            
-            
-            //SubjectViewer(subjectData: subjectData)
-
-            
         }
+        
     }
 }
 
