@@ -20,7 +20,7 @@ struct MainView: View {
             
             TabView {
                 Tab("Home", systemImage: "house.fill") {
-                    Home()
+                    Home(subjectData: subjectData)
                 }
                 
                 Tab("Planner", systemImage: "books.vertical.fill") {

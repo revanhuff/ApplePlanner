@@ -9,6 +9,8 @@ import SwiftUI
 
 struct Home: View {
     
+    @ObservedObject var subjectData: SubjectData
+    
     var body: some View {
         
         ZStack {
@@ -29,11 +31,17 @@ struct Home: View {
                     Spacer()
                 }
                 
-                Text("Test")
                 
                 
                 Spacer()
+                
+                
+                
+                SubjectGridScroll(subjectData: subjectData)
+                
             }
+            
+            
             
         }
         
@@ -42,5 +50,5 @@ struct Home: View {
 }
 
 #Preview {
-    Home()
+    Home(subjectData: SubjectData())
 }

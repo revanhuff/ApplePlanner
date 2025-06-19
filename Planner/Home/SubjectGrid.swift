@@ -1,0 +1,48 @@
+//
+//  SubjectGrid.swift
+//  Planner
+//
+//  Created by Evan Huff on 6/19/25.
+//
+
+import SwiftUI
+
+struct SubjectGrid: View {
+    
+    let subject: Subject
+    
+    var body: some View {
+        VStack {
+            HStack {
+                Image(systemName: subject.symbol)
+                    .foregroundColor(.white)
+                    .font(.system(size: 60))
+                    .padding()
+                
+                Spacer()
+            }
+            
+            Spacer()
+            
+            HStack {
+                Text(subject.name)
+                    .font(.title2)
+                    .fontWeight(.bold)
+                    .padding(.leading, 13)
+                
+                Spacer()
+            }
+            
+            
+            Spacer()
+        }
+        .frame(width: 200, height: 175)
+        .background(Color(subject.color))
+        .cornerRadius(20)
+    }
+}
+
+#Preview {
+    SubjectGrid(subject: Subject.example)
+}
+
