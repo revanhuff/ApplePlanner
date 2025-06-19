@@ -94,6 +94,7 @@ struct TaskEditor: View {
             }
             
         }
+        .background(.clear)
         .onAppear {
             if task.status.isEmpty {
                 task.status = "Not Started"

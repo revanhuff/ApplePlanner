@@ -29,6 +29,8 @@ struct Home: View {
                     Spacer()
                 }
                 
+                Text("Test")
+                
                 
                 Spacer()
             }

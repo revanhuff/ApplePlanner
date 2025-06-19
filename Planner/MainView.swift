@@ -36,7 +36,7 @@ struct MainView: View {
                     Text("Not yet implemented.")
                 }
             }
-            .tabViewStyle(.sidebarAdaptable)
+            .tabViewStyle(.tabBarOnly)
         }
         
         

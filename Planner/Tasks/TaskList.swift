@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import UIKit
 
 struct TaskList: View {
     
@@ -24,16 +25,14 @@ struct TaskList: View {
     {
         ZStack {
             
-//            Color.white
-//                .ignoresSafeArea(.all)
-//                .fbmWarpingShader()
-            
             NavigationSplitView {
                 
                 ZStack {
-                    Color.white
-                        .ignoresSafeArea(.all)
-                        .fbmWarpingShader()
+                    if UIDevice.current.userInterfaceIdiom == .phone {
+                        Color.white
+                            .ignoresSafeArea(.all)
+                            .fbmWarpingShader()
+                    }
                     
                     let incompleteTasksByPeriod: [Period: [Task]] = {
                         var dict: [Period: [Task]] = [:]
@@ -84,7 +83,8 @@ struct TaskList: View {
                     }
                     .scrollContentBackground(.hidden)
                     .background(Color.clear)
-                    .toolbar{
+                    .navigationBarTitleDisplayMode(.inline)
+                    .toolbar {
                         ToolbarItem {
                             Button {
                                 newTask = Task()
@@ -94,6 +94,7 @@ struct TaskList: View {
                             }
                         }
                     }
+                    .toolbar(.visible, for: .navigationBar)
                     .sheet(isPresented: $isAddingNewTask) {
                         NavigationStack {
                             TaskEditor(task: $newTask, isNew: true, subjectData: subjectData)
@@ -115,6 +116,7 @@ struct TaskList: View {
                                     }
                                 }
                         }
+                        .background(Color.clear)
                     }
                 }
                 .background(Color.clear)
@@ -126,22 +128,20 @@ struct TaskList: View {
                         .ignoresSafeArea(.all)
                         .fbmWarpingShader()
                     
-                    ZStack {
-                        if let task = selection, let taskBinding = plannerData.getBindingToTask(task) {
-                            TaskEditor(task: taskBinding, subjectData: subjectData)
-                                .onDisappear {
-                                    plannerData.update(taskBinding.wrappedValue)
-                                }
-                        } else {
-                            Text("Select an Assignment")
-                                .foregroundStyle(.secondary)
-                        }
+                    if let task = selection, let taskBinding = plannerData.getBindingToTask(task) {
+                        TaskEditor(task: taskBinding, subjectData: subjectData)
+                            .onDisappear {
+                                plannerData.update(taskBinding.wrappedValue)
+                            }
+                    } else {
+                        Text("Select an Assignment")
+                            .foregroundStyle(.secondary)
                     }
-                    //.SubjectViewer(subjectData: subjectData)
                 }
                 .background(Color.clear)
             }
         }
+        .background(Color.clear.ignoresSafeArea(edges: .all))
         
     }
 }
@@ -149,4 +149,3 @@ struct TaskList: View {
 #Preview {
     TaskList(plannerData: PlannerData(), subjectData:  SubjectData())
 }
-
