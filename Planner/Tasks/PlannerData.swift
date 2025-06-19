@@ -314,6 +314,19 @@ class PlannerData: ObservableObject
         }
     }
     
+    func getCountNotStarted() -> Int
+    {
+        var count = 0
+        
+        for task in tasks {
+            if task.status == "Not Started"{
+                count += 1
+            }
+        }
+        
+        return count
+    }
+    
 }
 
 

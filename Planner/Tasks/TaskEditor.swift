@@ -106,7 +106,7 @@ struct TaskEditor: View {
                     task.status = "Not Started"
                 }
                 // If the date is not set or we're adding a new task, default to today at 11:59 PM
-                if isNew || Calendar.current.isDateInToday(task.date) == false {
+                if isNew /*|| Calendar.current.isDateInToday(task.date) == false */{
                     var components = Calendar.current.dateComponents([.year, .month, .day], from: Date())
                     components.hour = 23
                     components.minute = 59

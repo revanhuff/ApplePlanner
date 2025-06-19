@@ -16,7 +16,7 @@ struct SubjectGrid: View {
             HStack {
                 Image(systemName: subject.symbol)
                     .foregroundColor(.white)
-                    .font(.system(size: 60))
+                    .font(.system(size: 40))
                     .padding()
                 
                 Spacer()
@@ -36,7 +36,7 @@ struct SubjectGrid: View {
             
             Spacer()
         }
-        .frame(width: 200, height: 175)
+        .frame(width: 150, height: 125)
         .background(Color(subject.color))
         .cornerRadius(20)
         .shadow(radius: 5)

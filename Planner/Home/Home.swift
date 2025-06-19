@@ -10,8 +10,11 @@ import SwiftUI
 struct Home: View {
     
     @ObservedObject var subjectData: SubjectData
+    @ObservedObject var plannerData: PlannerData
     
     var body: some View {
+        
+        var countNotStarted = plannerData.getCountNotStarted()
         
         ZStack {
             Color.white
@@ -36,7 +39,7 @@ struct Home: View {
                 VStack {
                     HStack{
                         Spacer()
-                        Text("Placeholder")
+                        Text("Total not done: \(countNotStarted)")
                             .font(.headline)
                         Spacer()
                     }
@@ -63,5 +66,5 @@ struct Home: View {
 }
 
 #Preview {
-    Home(subjectData: SubjectData())
+    Home(subjectData: SubjectData(), plannerData: PlannerData())
 }
