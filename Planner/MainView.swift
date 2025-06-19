@@ -37,7 +37,9 @@ struct MainView: View {
                 }
             }
             .tabViewStyle(.tabBarOnly)
+            .ignoresSafeArea(.all)
         }
+        .ignoresSafeArea(.all)
         
         
     }
