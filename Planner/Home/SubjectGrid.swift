@@ -39,6 +39,7 @@ struct SubjectGrid: View {
         .frame(width: 200, height: 175)
         .background(Color(subject.color))
         .cornerRadius(20)
+        .shadow(radius: 5)
     }
 }
 

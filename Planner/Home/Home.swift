@@ -19,7 +19,7 @@ struct Home: View {
                 .fbmWarpingShader()
             
             
-            VStack(alignment: .leading) {
+            VStack() {
                 HStack {
                     Text(Date.now.formatted(date: .long, time: .omitted))
                         .font(.largeTitle)
@@ -31,7 +31,20 @@ struct Home: View {
                     Spacer()
                 }
                 
+                Spacer()
                 
+                VStack {
+                    HStack{
+                        Spacer()
+                        Text("Placeholder")
+                            .font(.headline)
+                        Spacer()
+                    }
+                }
+                .frame(width: 350, height: 175)
+                .background(.red)
+                .cornerRadius(20)
+                .shadow(radius: 10)
                 
                 Spacer()
                 
