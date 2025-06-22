@@ -4,7 +4,7 @@
 //
 //  Created by Evan Huff on 6/18/25.
 //
-
+//
 import SwiftUI
 
 struct Home: View {
