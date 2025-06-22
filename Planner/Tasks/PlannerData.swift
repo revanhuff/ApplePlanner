@@ -326,6 +326,30 @@ class PlannerData: ObservableObject
         
         return count
     }
+
+    func getCountInProgress() -> Int
+    {
+        var count = 0
+        
+        for task in tasks {
+            if task.status == "In Progress"{
+                count += 1
+            }
+        }
+        return count
+    }
+    
+    func getCountDone() -> Int
+    {
+        var count = 0
+        
+        for task in tasks {
+            if task.status == "Complete" {
+                count += 1
+            }
+        }
+        return count
+    }
     
 }
 

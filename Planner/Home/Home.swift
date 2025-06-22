@@ -15,6 +15,9 @@ struct Home: View {
     var body: some View {
         
         var countNotStarted = plannerData.getCountNotStarted()
+        var countInProgress = plannerData.getCountInProgress()
+        var countDone = plannerData.getCountDone()
+        var totalCount = countNotStarted + countInProgress + countDone
         
         ZStack {
             Color.white
@@ -39,13 +42,23 @@ struct Home: View {
                 VStack {
                     HStack{
                         Spacer()
-                        Text("Total not done: \(countNotStarted)")
-                            .font(.headline)
+                        Gauge(value: Double(countNotStarted + countInProgress), in: 0...Double(totalCount)) {
+                            /*@START_MENU_TOKEN@*/Text("Label")/*@END_MENU_TOKEN@*/
+                        } currentValueLabel: {
+                            Text(countNotStarted + countInProgress, format: .number)
+                        } minimumValueLabel: {
+                            Text("0")
+                        } maximumValueLabel: {
+                            Text(String(totalCount))
+                        }
+                        .tint(Gradient(colors: [.blue, .green, .pink]))
+                        .gaugeStyle(.accessoryCircular)
+                        
                         Spacer()
                     }
                 }
-                .frame(width: 350, height: 175)
-                .background(.red)
+                .frame(width: 175, height: 150)
+                .background(Color.gray.opacity(0.5))
                 .cornerRadius(20)
                 .shadow(radius: 10)
                 

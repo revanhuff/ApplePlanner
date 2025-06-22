@@ -46,4 +46,3 @@ struct SubjectGrid: View {
 #Preview {
     SubjectGrid(subject: Subject.example)
 }
-
