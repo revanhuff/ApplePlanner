@@ -13,6 +13,8 @@ struct TaskRow: View {
     
     var body: some View {
         HStack{
+            
+            
             Label{
                 VStack(alignment: .leading, spacing: 5){
                     Text(task.title)
@@ -26,6 +28,23 @@ struct TaskRow: View {
                 Image(systemName: task.symbol)
                     .foregroundColor(Color(task.color))
             }
+            
+            Spacer()
+            
+            //Insert dot here
+            
+            Circle()
+                .frame(width: 10, height: 20)
+                .foregroundColor(
+                    task.status == "Not Started" ? .red :
+                        task.status == "In Progress" ? .yellow :
+                        task.status == "Complete" ? .green :
+                            .black
+                )
+            
+            
+                
+            
         }
     }
 }
