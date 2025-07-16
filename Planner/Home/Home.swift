@@ -11,6 +11,7 @@ struct Home: View {
     
     @ObservedObject var subjectData: SubjectData
     @ObservedObject var plannerData: PlannerData
+    @State private var isActive = false
     
     var body: some View {
         
@@ -20,9 +21,11 @@ struct Home: View {
         var totalCount = countNotStarted + countInProgress + countDone
         
         ZStack {
-            Color.white
-                .ignoresSafeArea(.all)
-                .fbmWarpingShader()
+            if isActive {
+                Color.white
+                    .ignoresSafeArea(.all)
+                    .fbmWarpingShader()
+            }
             
             
             VStack() {
@@ -73,6 +76,8 @@ struct Home: View {
             
             
         }
+        .onAppear { isActive = true }
+        .onDisappear { isActive = false }
         
         
     }

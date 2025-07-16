@@ -3,7 +3,7 @@ import SwiftUI
 struct FBMWarpingShader: ViewModifier {
     private let startDate = Date()
     func body(content: Content) -> some View {
-        TimelineView(.animation) { _ in
+        TimelineView(.periodic(from: .now, by: 1.0 / 5.0)) { _ in
             content.visualEffect { content, proxy in
                 content.colorEffect(
                     ShaderLibrary.fbmWarpingShader(

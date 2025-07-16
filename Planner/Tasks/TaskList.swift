@@ -20,6 +20,7 @@ struct TaskList: View {
     
     @State private var isAddingNewSubject = false
     @State private var newSubject = Subject()
+    @State private var isActive = false
     
     var body: some View
     {
@@ -29,9 +30,12 @@ struct TaskList: View {
                 
                 ZStack {
                     if UIDevice.current.userInterfaceIdiom == .phone {
-                        Color.white
-                            .ignoresSafeArea(.all)
-                            .fbmWarpingShader()
+                        if isActive {
+                            Color.white
+                                .ignoresSafeArea(.all)
+                                .fbmWarpingShader()
+                        }
+                        
                     }
                     
                     let incompleteTasksByPeriod: [Period: [Task]] = {
@@ -121,6 +125,8 @@ struct TaskList: View {
                 }
                 .background(Color.clear)
                 .navigationTitle("Planner")
+                .onAppear { isActive = true }
+                .onDisappear { isActive = false }
             } detail: {
                 
                 ZStack {

@@ -19,9 +19,11 @@ struct TaskEditor: View {
     
     var body: some View {
         ZStack {
+            /*
             Color.white
                 .ignoresSafeArea(.all)
                 .fbmWarpingShader()
+             */
             
             List {
                 
