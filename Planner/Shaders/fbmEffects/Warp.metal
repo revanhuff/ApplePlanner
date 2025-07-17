@@ -52,7 +52,10 @@ half4 fbmWarpingShader(
     float2 position,
     half4 color,
     float2 size,
-    float time
+    float time,
+    float3 colorA,
+    float3 colorB,
+    float3 colorC
 ) {
     float2 uv = position / size;
 
@@ -67,9 +70,23 @@ half4 fbmWarpingShader(
     f = mix(f, pow(f, 3.0) * 2.5, f * abs(n.x));
     f *= 1.0 - 0.2 * pow(0.5 + 0.5 * sin(4.0 * p2.x) * sin(4.0 * p2.y), 4.0); // softened final mask
 
-    float3 colorA = float3(0.93, 0.97, 1.00);
-    float3 colorB = float3(0.35, 0.52, 0.77);
-    float bias = clamp(pow(f, 1.3) * 0.85 + 0.07, 0.0, 1.0);
-    float3 rgb = mix(colorA, colorB, bias);
+    float rawBias = clamp(pow(f, 1.3) * 0.85 + 0.07, 0.0, 1.0);
+    // Use a much steeper smoothstep to create a sharper blend between colors
+    float bias = smoothstep(0.46, 0.54, rawBias);
+    // Optionally, exaggerate color separation by boosting saturation in the blend
+    float3 aBoost = normalize(colorA) * length(colorA);
+    float3 bBoost = normalize(colorB) * length(colorB);
+    float3 cBoost = normalize(colorC) * length(colorC);
+
+    float3 rgb;
+    float t = bias; // bias in [0,1]
+    if (t < 0.5) {
+        float blend = smoothstep(0.0, 0.5, t);
+        rgb = mix(aBoost, bBoost, blend);
+    } else {
+        float blend = smoothstep(0.5, 1.0, t);
+        rgb = mix(bBoost, cBoost, blend);
+    }
     return half4(half(rgb.r), half(rgb.g), half(rgb.b), half(1.0));
 }
+

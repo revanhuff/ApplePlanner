@@ -263,53 +263,55 @@ class PlannerData: ObservableObject
         center.removePendingNotificationRequests(withIdentifiers: allIds)
         // Reschedule notifications for each task
         for task in tasks {
-            if task.notify1Hour {
-                let newDate = task.date.addingTimeInterval(-3600)
-                let title = "Task Due In 1 Hour"
-                let body = task.title
-                scheduleNotification(identifier: "task-\(task.id)-1hour", title: title, body: body, date: newDate)
-            }
-            if task.notify2Hour {
-                let newDate = task.date.addingTimeInterval(-7200)
-                let title = "Task Due In 2 Hours"
-                let body = task.title
-                scheduleNotification(identifier: "task-\(task.id)-2hour", title: title, body: body, date: newDate)
-            }
-            if task.notify1Day {
-                let newDateBeforeTimeChange = task.date.addingTimeInterval(-86400)
-                let calendar = Calendar.current
-                var components = calendar.dateComponents([.year, .month, .day], from: newDateBeforeTimeChange)
-                components.hour = 12
-                components.minute = 0
-                components.second = 0
-                let newDate = calendar.date(from: components)!
-                let title = "Task Due In 1 Day"
-                let body = task.title
-                scheduleNotification(identifier: "task-\(task.id)-1day", title: title, body: body, date: newDate)
-            }
-            if task.notify2Day {
-                let newDateBeforeTimeChange = task.date.addingTimeInterval(-86400 * 2)
-                let calendar = Calendar.current
-                var components = calendar.dateComponents([.year, .month, .day], from: newDateBeforeTimeChange)
-                components.hour = 12
-                components.minute = 0
-                components.second = 0
-                let newDate = calendar.date(from: components)!
-                let title = "Task Due In 2 Days"
-                let body = task.title
-                scheduleNotification(identifier: "task-\(task.id)-2day", title: title, body: body, date: newDate)
-            }
-            if task.notify1Week {
-                let newDateBeforeTimeChange = task.date.addingTimeInterval(-86400 * 7)
-                let calendar = Calendar.current
-                var components = calendar.dateComponents([.year, .month, .day], from: newDateBeforeTimeChange)
-                components.hour = 12
-                components.minute = 0
-                components.second = 0
-                let newDate = calendar.date(from: components)!
-                let title = "Task Due In 1 Week"
-                let body = task.title
-                scheduleNotification(identifier: "task-\(task.id)-1week", title: title, body: body, date: newDate)
+            if task.status != "Complete" {
+                if task.notify1Hour {
+                    let newDate = task.date.addingTimeInterval(-3600)
+                    let title = "Task Due In 1 Hour"
+                    let body = task.title
+                    scheduleNotification(identifier: "task-\(task.id)-1hour", title: title, body: body, date: newDate)
+                }
+                if task.notify2Hour {
+                    let newDate = task.date.addingTimeInterval(-7200)
+                    let title = "Task Due In 2 Hours"
+                    let body = task.title
+                    scheduleNotification(identifier: "task-\(task.id)-2hour", title: title, body: body, date: newDate)
+                }
+                if task.notify1Day {
+                    let newDateBeforeTimeChange = task.date.addingTimeInterval(-86400)
+                    let calendar = Calendar.current
+                    var components = calendar.dateComponents([.year, .month, .day], from: newDateBeforeTimeChange)
+                    components.hour = 12
+                    components.minute = 0
+                    components.second = 0
+                    let newDate = calendar.date(from: components)!
+                    let title = "Task Due In 1 Day"
+                    let body = task.title
+                    scheduleNotification(identifier: "task-\(task.id)-1day", title: title, body: body, date: newDate)
+                }
+                if task.notify2Day {
+                    let newDateBeforeTimeChange = task.date.addingTimeInterval(-86400 * 2)
+                    let calendar = Calendar.current
+                    var components = calendar.dateComponents([.year, .month, .day], from: newDateBeforeTimeChange)
+                    components.hour = 12
+                    components.minute = 0
+                    components.second = 0
+                    let newDate = calendar.date(from: components)!
+                    let title = "Task Due In 2 Days"
+                    let body = task.title
+                    scheduleNotification(identifier: "task-\(task.id)-2day", title: title, body: body, date: newDate)
+                }
+                if task.notify1Week {
+                    let newDateBeforeTimeChange = task.date.addingTimeInterval(-86400 * 7)
+                    let calendar = Calendar.current
+                    var components = calendar.dateComponents([.year, .month, .day], from: newDateBeforeTimeChange)
+                    components.hour = 12
+                    components.minute = 0
+                    components.second = 0
+                    let newDate = calendar.date(from: components)!
+                    let title = "Task Due In 1 Week"
+                    let body = task.title
+                    scheduleNotification(identifier: "task-\(task.id)-1week", title: title, body: body, date: newDate)
+                }
             }
         }
     }

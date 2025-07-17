@@ -13,6 +13,10 @@ struct Home: View {
     @ObservedObject var plannerData: PlannerData
     @State private var isActive = false
     
+    @State private var backgroundColorA: Color = Color(red: 244.0/255.0, green: 184.0/255.0, blue: 228.0/255.0)
+    @State private var backgroundColorB: Color = Color(red: 133.0/255.0, green: 193.0/255.0, blue: 228.0/255.0)
+    @State private var backgroundColorC: Color = Color(red: 48.0/255.0, green: 52.0/255.0, blue: 70.0/255.0)
+    
     var body: some View {
         
         var countNotStarted = plannerData.getCountNotStarted()
@@ -24,7 +28,7 @@ struct Home: View {
             if isActive {
                 Color.white
                     .ignoresSafeArea(.all)
-                    .fbmWarpingShader()
+                    .fbmWarpingShader(colorA: backgroundColorA, colorB: backgroundColorB, colorC: backgroundColorC)
             }
             
             
@@ -71,6 +75,20 @@ struct Home: View {
                 
                 SubjectGridScroll(subjectData: subjectData)
                 
+                HStack(spacing: 12) {
+                    ColorPicker("Color A", selection: $backgroundColorA)
+                        .labelsHidden()
+                        .frame(width: 44, height: 44)
+                    ColorPicker("Color B", selection: $backgroundColorB)
+                        .labelsHidden()
+                        .frame(width: 44, height: 44)
+                    ColorPicker("Color C", selection: $backgroundColorC)
+                        .labelsHidden()
+                        .frame(width: 44, height: 44)
+                }
+                .padding(.bottom, 30)
+                
+                Spacer()
             }
             
             

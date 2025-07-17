@@ -35,6 +35,9 @@ struct MainView: View {
                 Tab("Notes", systemImage: "note.text") {
                     Text("Not yet implemented.")
                 }
+                Tab("ColorSettings", systemImage: "gear") {
+                    ShaderColorSettings()
+                }
             }
             .tabViewStyle(.tabBarOnly)
             .ignoresSafeArea(.all)
