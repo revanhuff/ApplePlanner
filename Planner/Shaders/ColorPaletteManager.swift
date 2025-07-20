@@ -24,9 +24,9 @@ class ColorPaletteManager: ObservableObject {
             self.color3 = palette[2].toColor()
         } else {
             // Default colors
-            self.color1 = Color(red: 244.0/255.0, green: 184.0/255.0, blue: 228.0/255.0)
+            self.color1 = Color(red: 48.0/255.0, green: 52.0/255.0, blue: 70.0/255.0)
             self.color2 = Color(red: 133.0/255.0, green: 193.0/255.0, blue: 228.0/255.0)
-            self.color3 = Color(red: 48.0/255.0, green: 52.0/255.0, blue: 70.0/255.0)
+            self.color3 = Color(red: 244.0/255.0, green: 184.0/255.0, blue: 228.0/255.0)
         }
     }
 

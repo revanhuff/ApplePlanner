@@ -4,3 +4,6 @@ TO DO
 - Fix bug when trying to make multiple new subjects at the same time
 
 - Fix bug that has notification
+
+
+- ADD MORE WIDGET THINGS TO HOME

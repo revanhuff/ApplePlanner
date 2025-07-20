@@ -58,35 +58,44 @@ half4 fbmWarpingShader(
     float3 colorC
 ) {
     float2 uv = position / size;
+    float2 p = uv * 2.0 - 1.0;
+    p.x *= size.x / size.y;
+    p *= 0.75; // mod: slightly zoomed out
 
-    float2 q = uv * 2.0 - 1.0; // center and scale domain
-    q += 0.11 * sin(float2(0.13, 0.11) * time + length(q) * 6.0); // moderate ripple
-    q *= 0.6 + 0.25 * cos(0.04 * time); // moderate scale variation
-    float2 o = 0.5 + 0.5 * fbm2(q);
-    o += 0.05 * sin(float2(0.11, 0.13) * time * length(o)); // moderate secondary swirl
-    float2 n = fbm2(4.0 * o); // lowered frequency for softer features
-    float2 p2 = q + 1.8 * n + 1.0; // reduced final warping
-    float f = 0.5 + 0.5 * fbm(1.0 * p2); // lower frequency final fbm
-    f = mix(f, pow(f, 3.0) * 2.5, f * abs(n.x));
-    f *= 1.0 - 0.2 * pow(0.5 + 0.5 * sin(4.0 * p2.x) * sin(4.0 * p2.y), 4.0); // softened final mask
+    float timeSlow = time * 0.27;
 
-    float rawBias = clamp(pow(f, 1.3) * 0.85 + 0.07, 0.0, 1.0);
-    // Use a much steeper smoothstep to create a sharper blend between colors
-    float bias = smoothstep(0.46, 0.54, rawBias);
-    // Optionally, exaggerate color separation by boosting saturation in the blend
-    float3 aBoost = normalize(colorA) * length(colorA);
-    float3 bBoost = normalize(colorB) * length(colorB);
-    float3 cBoost = normalize(colorC) * length(colorC);
+    // Recursive domain warping inspired by the example
+    float2 r1 = float2(fbm(p + float2(0.021, 0.0) * timeSlow),
+                      fbm(p + float2(0.0, 0.007) * timeSlow));
+    float2 r2 = float2(fbm(p + float2(0.15, 0.0) * timeSlow + 6.7 * r1),
+                      fbm(p + float2(0.12, 0.0) * timeSlow + 8.9 * r1));
+
+    float field = fbm(p + r2);
+    float brightness = 1.7 * pow(field, 2.05) + 0.02;
+    brightness = clamp(brightness, 0.0, 1.0);
+
+    // Color blend: use field for painterly streaks
+    float3 aBoost = normalize(colorA) * length(colorA) * 1.08;
+    float3 bBoost = normalize(colorB) * length(colorB) * 1.07;
+    float3 cBoost = normalize(colorC) * length(colorC) * 1.35;
+
+    // Replaced line:
+    // float t = mix(tRaw, 1.0, 0.98 * pow(centerBias, 1.0));
+    // with:
+    float tRaw = brightness;
+    float centerBias = brightness;
+    float t = mix(tRaw, 1.0, 0.55 * pow(centerBias, 1.2)); // softer bias, more even
 
     float3 rgb;
-    float t = bias; // bias in [0,1]
-    if (t < 0.5) {
-        float blend = smoothstep(0.0, 0.5, t);
+    if (t < 0.15) {
+        float blend = smoothstep(0.0, 0.15, t);
         rgb = mix(aBoost, bBoost, blend);
-    } else {
-        float blend = smoothstep(0.5, 1.0, t);
+    } else if (t < 0.30) {
+        float blend = smoothstep(0.15, 0.30, t);
         rgb = mix(bBoost, cBoost, blend);
+    } else {
+        rgb = cBoost;
     }
+    rgb *= (0.8 + 0.4 * brightness);
     return half4(half(rgb.r), half(rgb.g), half(rgb.b), half(1.0));
 }
-
