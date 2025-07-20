@@ -76,11 +76,12 @@ struct TaskEditor: View {
                     Text("In Progress").tag("In Progress")
                     Text("Complete").tag("Complete")
                 }
+                .pickerStyle(.segmented)
                 
                 DatePicker("Date", selection: $task.date/*, displayedComponents: [.date, .time]*/)
                     .labelsHidden()
                     .listRowSeparator(.hidden)
-                    //.datePickerStyle(GraphicalDatePickerStyle())
+                    .datePickerStyle(GraphicalDatePickerStyle())
                 
                 Toggle(isOn: $task.notify1Hour) {
                     Text("Notify 1 Hour Before")
@@ -100,7 +101,7 @@ struct TaskEditor: View {
                 }
                 
             }
-            .background(.clear)
+            //.background(.clear)
             .scrollContentBackground(.hidden)
             .listRowBackground(Color.clear)
             .onAppear {

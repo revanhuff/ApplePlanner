@@ -24,9 +24,9 @@ struct ShaderColorSettings: View {
     @State private var selectedPalette: String = UserDefaults.standard.string(forKey: "ShaderPallette") ?? "Palette A"
     let paletteNames = ["Palette A", "Palette B"]
 
-    @State private var colorA = Color(red: 198.0/255.0, green: 168.0/255.0, blue: 79.0/255.0)
-    @State private var colorB = Color(red: 40.0/255.0, green: 130.0/255.0, blue: 132.0/255.0)
-    @State private var colorC = Color(red: 31.0/255.0, green: 42.0/255.0, blue: 44.0/255.0)
+    @State public var colorA = Color(red: 198.0/255.0, green: 168.0/255.0, blue: 79.0/255.0)
+    @State public var colorB = Color(red: 40.0/255.0, green: 130.0/255.0, blue: 132.0/255.0)
+    @State public var colorC = Color(red: 31.0/255.0, green: 42.0/255.0, blue: 44.0/255.0)
     
     var body: some View {
         NavigationStack {
