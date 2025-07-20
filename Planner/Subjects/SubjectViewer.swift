@@ -44,7 +44,7 @@ struct SubjectViewer: View {
             .toolbar {
                 ToolbarItem {
                     Button {
-                        //newSubject = Subject()
+                        newSubject = Subject()
                         isAddingNewSubject = true
                     } label: {
                         Image(systemName: "plus")

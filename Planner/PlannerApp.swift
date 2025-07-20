@@ -13,12 +13,14 @@ struct PlannerApp: App {
     
     @StateObject private var plannerData = PlannerData()
     @StateObject private var subjectData = SubjectData()
+    @StateObject private var paletteManager = ColorPaletteManager()
     
     var body: some Scene {
         WindowGroup {
             MainView(plannerData: plannerData, subjectData: subjectData)
                 .task { plannerData.load() }
                 .task { subjectData.load() }
+                .environmentObject(paletteManager)
         }
     }
 }

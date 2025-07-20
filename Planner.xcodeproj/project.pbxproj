@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		11CAC6812E2D5B2200D24E7F /* todo.txt in Resources */ = {isa = PBXBuildFile; fileRef = 11CAC6802E2D5B1400D24E7F /* todo.txt */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		1185EF2A2DD4CE7900C2050E /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -27,6 +31,7 @@
 		1185EF1C2DD4CE7800C2050E /* Planner.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Planner.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		1185EF292DD4CE7900C2050E /* PlannerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PlannerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		1185EF332DD4CE7900C2050E /* PlannerUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PlannerUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		11CAC6802E2D5B1400D24E7F /* todo.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = todo.txt; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -75,6 +80,7 @@
 		1185EF132DD4CE7800C2050E = {
 			isa = PBXGroup;
 			children = (
+				11CAC6802E2D5B1400D24E7F /* todo.txt */,
 				1185EF1E2DD4CE7800C2050E /* Planner */,
 				1185EF2C2DD4CE7900C2050E /* PlannerTests */,
 				1185EF362DD4CE7900C2050E /* PlannerUITests */,
@@ -212,6 +218,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				11CAC6812E2D5B2200D24E7F /* todo.txt in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

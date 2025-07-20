@@ -22,6 +22,8 @@ struct TaskList: View {
     @State private var newSubject = Subject()
     @State private var isActive = false
     
+    @EnvironmentObject var palette: ColorPaletteManager
+    
     var body: some View
     {
         ZStack {
@@ -33,7 +35,7 @@ struct TaskList: View {
                         if isActive {
                             Color.white
                                 .ignoresSafeArea(.all)
-                                .fbmWarpingShader()
+                                .fbmWarpingShader(colorA: palette.color1, colorB: palette.color2, colorC: palette.color3)
                         }
                         
                     }
@@ -154,4 +156,5 @@ struct TaskList: View {
 
 #Preview {
     TaskList(plannerData: PlannerData(), subjectData:  SubjectData())
+        .environmentObject(ColorPaletteManager())
 }

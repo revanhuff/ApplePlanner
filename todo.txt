@@ -1,0 +1,6 @@
+TO DO
+- More color palettes
+- Get colors to actually change from settings
+- Fix bug when trying to make multiple new subjects at the same time
+
+- Fix bug that has notification

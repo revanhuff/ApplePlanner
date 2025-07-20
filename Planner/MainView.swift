@@ -50,5 +50,6 @@ struct MainView: View {
 
 #Preview {
     MainView(plannerData: PlannerData(), subjectData:  SubjectData())
+        .environmentObject(ColorPaletteManager())
 }
 
