@@ -75,11 +75,11 @@ struct Home: View {
                     Spacer()
                     
                     ScheduleView(subjectData: subjectData)
-                        .padding(.bottom, 50)
-                    
+                        
                     Spacer()
                     
                     SubjectGridScroll(subjectData: subjectData)
+                        .padding(.top, 50)
                     
                     Spacer()
                     /*HStack(spacing: 12) {
