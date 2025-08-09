@@ -7,3 +7,7 @@ TO DO
 
 
 - ADD MORE WIDGET THINGS TO HOME
+
+
+- make schedule look more elegant
+- make it so that the size of the scheduleblock changes based on its length

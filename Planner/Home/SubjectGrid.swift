@@ -37,12 +37,13 @@ struct SubjectGrid: View {
             Spacer()
         }
         .frame(width: 150, height: 125)
-        .background(Color(subject.color))
-        .cornerRadius(20)
+        //.background(Color(subject.color))
         .shadow(radius: 5)
+        .glassEffect(.clear.tint(Color(subject.color).opacity(0.6)), in: .rect(cornerRadius: 35.0))
     }
 }
 
 #Preview {
     SubjectGrid(subject: Subject.example)
 }
+

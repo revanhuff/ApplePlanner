@@ -33,65 +33,73 @@ struct Home: View {
                     .fbmWarpingShader(colorA: palette.color1, colorB: palette.color2, colorC: palette.color3)
             }
             
-            
-            VStack() {
-                HStack {
-                    Text(Date.now.formatted(date: .long, time: .omitted))
-                        .font(.largeTitle)
-                        .fontWeight(.bold)
-                        .foregroundStyle(Color.primary)
-                        .padding(.leading, 16)
-                        .padding(.vertical, 16)
-                        
-                    Spacer()
-                }
-                
-                Spacer()
-                
-                VStack {
-                    HStack{
-                        Spacer()
-                        Gauge(value: Double(countNotStarted + countInProgress), in: 0...Double(totalCount)) {
-                            /*@START_MENU_TOKEN@*/Text("Label")/*@END_MENU_TOKEN@*/
-                        } currentValueLabel: {
-                            Text(countNotStarted + countInProgress, format: .number)
-                        } minimumValueLabel: {
-                            Text("0")
-                        } maximumValueLabel: {
-                            Text(String(totalCount))
-                        }
-                        .tint(Gradient(colors: [.blue, .green, .pink]))
-                        .gaugeStyle(.accessoryCircular)
-                        
+            ScrollView(.vertical, showsIndicators: false) {
+                VStack() {
+                    HStack {
+                        Text(Date.now.formatted(date: .long, time: .omitted))
+                            .font(.largeTitle)
+                            .fontWeight(.bold)
+                            .foregroundStyle(Color.primary)
+                            .padding(.leading, 16)
+                            .padding(.vertical, 16)
+                            
                         Spacer()
                     }
+                    
+                    Spacer()
+                    
+                    VStack {
+                        HStack{
+                            Spacer()
+                            Gauge(value: Double(countNotStarted + countInProgress), in: 0...Double(totalCount)) {
+                                /*@START_MENU_TOKEN@*/Text("Label")/*@END_MENU_TOKEN@*/
+                            } currentValueLabel: {
+                                Text(countNotStarted + countInProgress, format: .number)
+                            } minimumValueLabel: {
+                                Text("0")
+                            } maximumValueLabel: {
+                                Text(String(totalCount))
+                            }
+                            .tint(Gradient(colors: [.blue, .green, .pink]))
+                            .gaugeStyle(.accessoryCircular)
+                            
+                            Spacer()
+                        }
+                    }
+                    .frame(width: 350, height: 150)
+                    //.background(Color.gray.opacity(0.5))
+                    .cornerRadius(1)
+                    .shadow(radius: 10)
+                    .glassEffect(.clear.interactive())
+                    
+                    Spacer()
+                    
+                    ScheduleView(subjectData: subjectData)
+                        .padding(.bottom, 50)
+                    
+                    Spacer()
+                    
+                    SubjectGridScroll(subjectData: subjectData)
+                    
+                    Spacer()
+                    /*HStack(spacing: 12) {
+                        ColorPicker("Color A", selection: $backgroundColorA)
+                            .labelsHidden()
+                            .frame(width: 44, height: 44)
+                        ColorPicker("Color B", selection: $backgroundColorB)
+                            .labelsHidden()
+                            .frame(width: 44, height: 44)
+                        ColorPicker("Color C", selection: $backgroundColorC)
+                            .labelsHidden()
+                            .frame(width: 44, height: 44)
+                    }
+                    .padding(.bottom, 30)
+                     */
+                    
+                    
                 }
-                .frame(width: 175, height: 150)
-                .background(Color.gray.opacity(0.5))
-                .cornerRadius(20)
-                .shadow(radius: 10)
-                
-                Spacer()
-                
-                
-                
-                SubjectGridScroll(subjectData: subjectData)
-                
-                HStack(spacing: 12) {
-                    ColorPicker("Color A", selection: $backgroundColorA)
-                        .labelsHidden()
-                        .frame(width: 44, height: 44)
-                    ColorPicker("Color B", selection: $backgroundColorB)
-                        .labelsHidden()
-                        .frame(width: 44, height: 44)
-                    ColorPicker("Color C", selection: $backgroundColorC)
-                        .labelsHidden()
-                        .frame(width: 44, height: 44)
-                }
-                .padding(.bottom, 30)
-                
-                Spacer()
             }
+            
             
             
             

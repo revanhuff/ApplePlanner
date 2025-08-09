@@ -33,13 +33,15 @@ struct MainView: View {
                 }
                 
                 Tab("Notes", systemImage: "note.text") {
-                    Text("Not yet implemented.")
+                    //Text("Not yet implemented.")
+                    ScheduleView(subjectData: subjectData)
                 }
                 Tab("ColorSettings", systemImage: "gear") {
                     ShaderColorSettings()
                 }
             }
             .tabViewStyle(.tabBarOnly)
+            .tabBarMinimizeBehavior(.onScrollDown)
             .ignoresSafeArea(.all)
         }
         .ignoresSafeArea(.all)

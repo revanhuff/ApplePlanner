@@ -134,7 +134,7 @@ struct TaskList: View {
                 ZStack {
                     Color.white
                         .ignoresSafeArea(.all)
-                        .fbmWarpingShader()
+                        .fbmWarpingShader(colorA: palette.color1, colorB: palette.color2, colorC: palette.color3)
                     
                     if let task = selection, let taskBinding = plannerData.getBindingToTask(task) {
                         TaskEditor(task: taskBinding, subjectData: subjectData)

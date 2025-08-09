@@ -10,6 +10,7 @@ import SwiftUI
 struct SubjectEditor: View {
     @Binding var subject: Subject
     @State var isNew = false
+    @State private var isOptionalInfoExpanded = true
     
     @Environment(\.dismiss) private var dismiss
     @State private var isPickingSymbol = false
@@ -19,10 +20,22 @@ struct SubjectEditor: View {
         NavigationStack {
             VStack() {
                 List{
-                    TextField("Enter Subject name", text: $subject.name)
                     
+                    TextField("Enter Subject name", text: $subject.name)
+                    DisclosureGroup("Optional Info", isExpanded: $isOptionalInfoExpanded) {
+                            TextField("Class Number", text: $subject.classNumber)
+                            TextField("Class Location", text: $subject.location)
+                    }
+                    
+                    /*DisclosureGroup("Icon") {
+                        SymbolPicker(subject: $subject)
+                    }*/
                 }
-                .frame(height: 80)
+                .scrollDisabled(true)
+                
+                .frame(height: 250)
+                
+                
                 
                 SymbolPicker(subject: $subject)
                 

@@ -21,16 +21,11 @@ class SubjectData: ObservableObject {
     }
     
     
-    func getBindingToSubject(_ subject: Subject) -> Binding<Subject> {
-        Binding<Subject>(
-            get: {
-                guard let index = self.subjects.firstIndex(where: {$0.id == subject.id}) else {return Subject.delete}
-                return self.subjects[index]
-            },
-            set: { subject in
-                guard let index = self.subjects.firstIndex(where: { $0.id == subject.id}) else {return}
-                self.subjects[index] = subject
-            }
+    func getBindingToSubject(_ subject: Subject) -> Binding<Subject>? {
+        guard let index = self.subjects.firstIndex(where: { $0.id == subject.id }) else { return nil }
+        return Binding<Subject>(
+            get: { self.subjects[index] },
+            set: { self.subjects[index] = $0 }
         )
     }
     
@@ -66,3 +61,4 @@ class SubjectData: ObservableObject {
         }
     }
 }
+
