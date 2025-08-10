@@ -31,7 +31,7 @@ struct SubjectGridScroll: View {
             }
         }
         .padding(.leading, 16)
-        .sheet(item: $selectedSubject) { subject in
+        .fullScreenCover(item: $selectedSubject) { subject in
             if let binding = subjectData.getBindingToSubject(subject) {
                 SubjectSchedules(subject: binding, subjectData: subjectData)
             }

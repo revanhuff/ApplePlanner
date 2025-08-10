@@ -1,7 +1,4 @@
 TO DO
-- More color palettes
-- Get colors to actually change from settings
-- Fix bug when trying to make multiple new subjects at the same time
 
 - Fix bug that has notification
 
@@ -10,4 +7,6 @@ TO DO
 
 
 - make schedule look more elegant
-- make it so that the size of the scheduleblock changes based on its length
+- redo adding/editing schedules
+
+- add little animations on home screen

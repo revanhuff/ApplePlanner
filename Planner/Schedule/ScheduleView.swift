@@ -40,6 +40,7 @@ struct ScheduleView: View {
             Text("Su").tag("Sunday").fontWeight(.bold)
         }
         .pickerStyle(.segmented)
+        .controlSize(.extraLarge)
         
         
         ForEach(subjectData.subjects.indices, id: \.self) { subjectIdx in

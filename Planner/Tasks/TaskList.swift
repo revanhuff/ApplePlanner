@@ -24,6 +24,8 @@ struct TaskList: View {
     
     @EnvironmentObject var palette: ColorPaletteManager
     
+    //@State private var shaderOn: Bool = UserDefaults.standard.bool(forKey: "ShaderOn")
+    
     var body: some View
     {
         ZStack {

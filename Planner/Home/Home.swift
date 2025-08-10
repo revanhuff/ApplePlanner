@@ -17,6 +17,8 @@ struct Home: View {
     @State private var backgroundColorB: Color = Color(red: 133.0/255.0, green: 193.0/255.0, blue: 228.0/255.0)
     @State private var backgroundColorC: Color = Color(red: 244.0/255.0, green: 184.0/255.0, blue: 228.0/255.0)
     
+    //@State private var shaderOn: Bool = UserDefaults.standard.bool(forKey: "ShaderOn")
+    
     @EnvironmentObject var palette: ColorPaletteManager
     
     var body: some View {
@@ -70,7 +72,14 @@ struct Home: View {
                     //.background(Color.gray.opacity(0.5))
                     .cornerRadius(1)
                     .shadow(radius: 10)
-                    .glassEffect(.clear.interactive())
+                    //.glassEffect(.clear.interactive())
+                    .modifier { content in
+                        if #available(iOS 26, *) {
+                            content.glassEffect(.clear.interactive())
+                        } else {
+                            content
+                        }
+                    }
                     
                     Spacer()
                     
@@ -114,4 +123,20 @@ struct Home: View {
 #Preview {
     Home(subjectData: SubjectData(), plannerData: PlannerData())
         .environmentObject(ColorPaletteManager())
+}
+
+public extension View {
+  /// Modify a view with a `ViewBuilder` closure.
+  ///
+  /// This represents a streamlining of the
+  /// [`modifier`](https://developer.apple.com/documentation/swiftui/view/modifier(_:))
+  /// \+ [`ViewModifier`](https://developer.apple.com/documentation/swiftui/viewmodifier)
+  /// pattern.
+  /// - Note: Useful only when you don't need to reuse the closure.
+  /// If you do, turn the closure into an extension! ♻️
+  func modifier<ModifiedContent: View>(
+    @ViewBuilder body: (_ content: Self) -> ModifiedContent
+  ) -> ModifiedContent {
+    body(self)
+  }
 }
