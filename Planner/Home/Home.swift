@@ -17,7 +17,7 @@ struct Home: View {
     @State private var backgroundColorB: Color = Color(red: 133.0/255.0, green: 193.0/255.0, blue: 228.0/255.0)
     @State private var backgroundColorC: Color = Color(red: 244.0/255.0, green: 184.0/255.0, blue: 228.0/255.0)
     
-    //@State private var shaderOn: Bool = UserDefaults.standard.bool(forKey: "ShaderOn")
+    @State private var shaderOn: Bool = UserDefaults.standard.bool(forKey: "ShaderOn")
     
     @EnvironmentObject var palette: ColorPaletteManager
     
@@ -32,7 +32,7 @@ struct Home: View {
     var body: some View {
         
         ZStack {
-            if isActive {
+            if isActive && shaderOn{
                 Color.white
                     .ignoresSafeArea(.all)
                     .fbmWarpingShader(colorA: palette.color1, colorB: palette.color2, colorC: palette.color3)

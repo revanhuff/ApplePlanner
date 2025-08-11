@@ -6,7 +6,7 @@
 //
 
 import SwiftUI
-import UIKit
+//import UIKit
 
 struct TaskList: View {
     
@@ -24,7 +24,9 @@ struct TaskList: View {
     
     @EnvironmentObject var palette: ColorPaletteManager
     
-    //@State private var shaderOn: Bool = UserDefaults.standard.bool(forKey: "ShaderOn")
+    @Environment(\.horizontalSizeClass) var horizontalSizeClass
+    
+    @State private var shaderOn: Bool = UserDefaults.standard.bool(forKey: "ShaderOn")
     
     var body: some View
     {
@@ -33,10 +35,9 @@ struct TaskList: View {
             NavigationSplitView {
                 
                 ZStack {
-                    if UIDevice.current.userInterfaceIdiom == .phone {
-                        if isActive {
+                    if horizontalSizeClass == .compact{
+                        if isActive && shaderOn{
                             Color.white
-                                .ignoresSafeArea(.all)
                                 .fbmWarpingShader(colorA: palette.color1, colorB: palette.color2, colorC: palette.color3)
                         }
                         
@@ -90,7 +91,7 @@ struct TaskList: View {
                         }
                     }
                     .scrollContentBackground(.hidden)
-                    .background(Color.clear)
+                    //.background(Color.white)
                     .navigationBarTitleDisplayMode(.inline)
                     .toolbar {
                         ToolbarItem {
@@ -134,9 +135,10 @@ struct TaskList: View {
             } detail: {
                 
                 ZStack {
-                    Color.white
-                        .ignoresSafeArea(.all)
-                        .fbmWarpingShader(colorA: palette.color1, colorB: palette.color2, colorC: palette.color3)
+                    if shaderOn {
+                        Color.white
+                            .fbmWarpingShader(colorA: palette.color1, colorB: palette.color2, colorC: palette.color3)
+                    }
                     
                     if let task = selection, let taskBinding = plannerData.getBindingToTask(task) {
                         TaskEditor(task: taskBinding, subjectData: subjectData)
@@ -151,7 +153,7 @@ struct TaskList: View {
                 .background(Color.clear)
             }
         }
-        .background(Color.clear.ignoresSafeArea(edges: .all))
+        //.background(Color.clear.ignoresSafeArea(edges: .all))
         
     }
 }

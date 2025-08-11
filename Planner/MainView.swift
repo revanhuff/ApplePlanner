@@ -49,9 +49,9 @@ struct MainView: View {
                     content
                 }
             }
-            .ignoresSafeArea(.all)
+            //.ignoresSafeArea(.all)
         }
-        .ignoresSafeArea(.all)
+        //.ignoresSafeArea(.all)
         
         
     }

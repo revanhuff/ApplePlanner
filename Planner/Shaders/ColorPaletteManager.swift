@@ -7,6 +7,7 @@
 
 import Foundation
 import SwiftUI
+import UIKit
 
 class ColorPaletteManager: ObservableObject {
     @Published var color1: Color
@@ -66,3 +67,4 @@ struct ColorData: Codable {
         Color(.sRGB, red: red, green: green, blue: blue, opacity: opacity)
     }
 }
+

@@ -12,7 +12,7 @@ struct SubjectGrid: View {
     let subject: Subject
     
     var body: some View {
-        VStack {
+        VStack(alignment: .leading) {
             HStack {
                 Image(systemName: subject.symbol)
                     .foregroundColor(.white)
@@ -21,20 +21,20 @@ struct SubjectGrid: View {
                 
                 Spacer()
             }
-            
-            Spacer()
+            //.padding(.bottom, 4)
             
             HStack {
                 Text(subject.name)
                     .font(.title2)
                     .fontWeight(.bold)
                     .padding(.leading, 13)
+                    .lineLimit(1)
+                    .truncationMode(.tail)
+                    //.frame(height: 28, alignment: .leading)
                 
                 Spacer()
             }
             
-            
-            Spacer()
         }
         .frame(width: 150, height: 125)
         //.background(Color(subject.color))
@@ -53,4 +53,3 @@ struct SubjectGrid: View {
 #Preview {
     SubjectGrid(subject: Subject.example)
 }
-
