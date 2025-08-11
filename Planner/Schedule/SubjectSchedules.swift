@@ -14,6 +14,13 @@ struct SubjectSchedules: View {
     @State private var showingSheet = false
     @ObservedObject var subjectData: SubjectData
     
+    private func formattedTime(_ components: DateComponents) -> String {
+        guard let date = Calendar.current.date(from: components) else { return "Invalid time" }
+        let formatter = DateFormatter()
+        formatter.dateFormat = "h:mm a"
+        return formatter.string(from: date)
+    }
+    
     var body: some View {
         
         
@@ -31,7 +38,7 @@ struct SubjectSchedules: View {
                     .fontWeight(.bold)
                 List {
                         ForEach(subject.schedules) { scheduleBlock in
-                            Text(scheduleBlock.day)
+                            Text("\(scheduleBlock.day) from \(formattedTime(scheduleBlock.startTime)) to \(formattedTime(scheduleBlock.endTime))")
                                 .swipeActions {
                                     Button(role: .destructive) {
                                         if let index = subject.schedules.firstIndex(where: { $0.id == scheduleBlock.id }) {

@@ -11,12 +11,30 @@ struct SubjectGridScroll: View {
     
     @ObservedObject var subjectData: SubjectData
     @State private var selectedSubject: Subject?
+    @State private var isAddingSubject: Bool = false
     
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text("Subjects")
-                .font(.title)
-                .fontWeight(.bold)
+            HStack {
+                Text("Subjects")
+                    .font(.title)
+                    .fontWeight(.bold)
+                
+                Spacer()
+                
+                Button("Manage") {
+                    isAddingSubject = true
+                }
+                .modifier { content in
+                    if #available(iOS 26, *) {
+                        content.buttonStyle(.glass)
+                    } else {
+                        content
+                    }
+                }
+                //.padding(.leading, 100)
+            }
+            
             ScrollView(.horizontal, showsIndicators: false) {
                 LazyHGrid(rows: [GridItem(.fixed(150), spacing: 0), GridItem(.fixed(200), spacing: 10)], spacing: 10) {
                     ForEach(subjectData.subjects, id: \.id) { subject in
@@ -35,6 +53,12 @@ struct SubjectGridScroll: View {
             if let binding = subjectData.getBindingToSubject(subject) {
                 SubjectSchedules(subject: binding, subjectData: subjectData)
             }
+        }
+        .sheet(isPresented: $isAddingSubject) {
+           SubjectViewer(subjectData: subjectData)
+                .onDisappear{
+                    isAddingSubject = false
+                }
         }
     }
 }

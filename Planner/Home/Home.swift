@@ -21,12 +21,15 @@ struct Home: View {
     
     @EnvironmentObject var palette: ColorPaletteManager
     
+    @State private var gaugeProgress: Double = 0.0
+    @State private var didAnimateGaugeOnStartup = false
+    
+    private var countNotStarted: Int { plannerData.getCountNotStarted() }
+    private var countInProgress: Int { plannerData.getCountInProgress() }
+    private var countDone: Int { plannerData.getCountDone() }
+    private var totalCount: Int { countNotStarted + countInProgress + countDone }
+    
     var body: some View {
-        
-        var countNotStarted = plannerData.getCountNotStarted()
-        var countInProgress = plannerData.getCountInProgress()
-        var countDone = plannerData.getCountDone()
-        var totalCount = countNotStarted + countInProgress + countDone
         
         ZStack {
             if isActive {
@@ -53,17 +56,20 @@ struct Home: View {
                     VStack {
                         HStack{
                             Spacer()
-                            Gauge(value: Double(countNotStarted + countInProgress), in: 0...Double(totalCount)) {
-                                /*@START_MENU_TOKEN@*/Text("Label")/*@END_MENU_TOKEN@*/
+                            Gauge(value: gaugeProgress, in: 0...Double(totalCount)) {
+                                Text("Tasks Due")
+                                Text(Int(gaugeProgress), format: .number)
                             } currentValueLabel: {
-                                Text(countNotStarted + countInProgress, format: .number)
+                                //Text(Int(gaugeProgress), format: .number)
+                                Text("")
                             } minimumValueLabel: {
-                                Text("0")
+                                Text("")
                             } maximumValueLabel: {
-                                Text(String(totalCount))
+                                //Text(String(totalCount))
+                                Text("")
                             }
                             .tint(Gradient(colors: [.blue, .green, .pink]))
-                            .gaugeStyle(.accessoryCircular)
+                            .gaugeStyle(.linearCapacity)
                             
                             Spacer()
                         }
@@ -113,8 +119,34 @@ struct Home: View {
             
             
         }
-        .onAppear { isActive = true }
-        .onDisappear { isActive = false }
+        .onAppear {
+            isActive = true
+            let progressValue = Double(countNotStarted + countInProgress)
+            if !didAnimateGaugeOnStartup && progressValue > 0 {
+                withAnimation(.spring(response: 0.55, dampingFraction: 0.5, blendDuration: 0.2)) {
+                    gaugeProgress = progressValue
+                }
+                didAnimateGaugeOnStartup = true
+            } else {
+                gaugeProgress = progressValue
+            }
+        }
+        .onDisappear {
+            isActive = false
+            gaugeProgress = 0.0
+            didAnimateGaugeOnStartup = false
+        }
+        .onChange(of: plannerData.tasks) { _ in
+            let progressValue = Double(countNotStarted + countInProgress)
+            if !didAnimateGaugeOnStartup && progressValue > 0 {
+                withAnimation(.spring(response: 0.55, dampingFraction: 0.5, blendDuration: 0.2)) {
+                    gaugeProgress = progressValue
+                }
+                didAnimateGaugeOnStartup = true
+            } else {
+                gaugeProgress = progressValue
+            }
+        }
         
         
     }
@@ -140,3 +172,4 @@ public extension View {
     body(self)
   }
 }
+
