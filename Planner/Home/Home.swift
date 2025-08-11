@@ -58,7 +58,8 @@ struct Home: View {
                             Spacer()
                             Gauge(value: gaugeProgress, in: 0...Double(totalCount)) {
                                 Text("Tasks Due")
-                                Text(Int(gaugeProgress), format: .number)
+                                //Text(Int(gaugeProgress), format: .number)
+                                Text("\(countNotStarted+countInProgress)/\(totalCount)")
                             } currentValueLabel: {
                                 //Text(Int(gaugeProgress), format: .number)
                                 Text("")
