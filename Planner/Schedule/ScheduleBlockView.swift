@@ -65,7 +65,7 @@ struct ScheduleBlockView: View {
                         .font(.footnote)
                         .foregroundStyle(.primary)
                     
-                    RoundedRectangle(cornerRadius: 20)
+                    RoundedRectangle(cornerRadius: 25)
                         .fill(.primary)
                         .frame(width: 5, height: size - 50)
                     
@@ -105,7 +105,8 @@ struct ScheduleBlockView: View {
                 }
                 .frame(width: 300, height: size)
                 .background(Color(.secondarySystemBackground))
-                .cornerRadius(30)
+                .cornerRadius(25)
+                //.shadow(radius: 3)
             }
         }
         .frame(width: 380, height: size)

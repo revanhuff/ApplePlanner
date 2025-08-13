@@ -42,6 +42,7 @@ struct ScheduleView: View {
             }
             .pickerStyle(.segmented)
             .controlSize(.extraLarge)
+            .padding()
             
             
             ForEach(subjectData.subjects.indices, id: \.self) { subjectIdx in
@@ -51,6 +52,7 @@ struct ScheduleView: View {
                         scheduleBlock: $subjectData.subjects[subjectIdx].schedules[schedIdx],
                         subject: subject
                     )
+                    .padding(.bottom, 6)
                 }
             }
         }
@@ -60,5 +62,5 @@ struct ScheduleView: View {
 }
 
 #Preview {
-    ScheduleView(subjectData: SubjectData())
+    ScheduleView(subjectData: .preview)
 }

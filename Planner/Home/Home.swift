@@ -40,7 +40,7 @@ struct Home: View {
                     .fbmWarpingShader(colorA: palette.color1, colorB: palette.color2, colorC: palette.color3)
             }
             
-            ScrollView(.vertical, showsIndicators: false) {
+            ScrollView(.vertical, showsIndicators: true) {
                 VStack() {
                     HStack {
                         Text(Date.now.formatted(date: .long, time: .omitted))
@@ -78,17 +78,17 @@ struct Home: View {
                         }
                     }
                     .frame(width: 350, height: 150)
-                    //.background(Color.gray.opacity(0.5))
-                    .cornerRadius(1)
+                    .background(Color(.secondarySystemBackground))
+                    .cornerRadius(25)
                     .shadow(radius: 10)
                     //.glassEffect(.clear.interactive())
-                    .modifier { content in
+                    /*.modifier { content in
                         if #available(iOS 26, *) {
                             content.glassEffect(.clear.interactive())
                         } else {
                             content
                         }
-                    }
+                    }*/
                     
                     //Spacer()
                     
@@ -131,6 +131,7 @@ struct Home: View {
         }
         .onAppear {
             isActive = true
+            shaderOn = UserDefaults.standard.bool(forKey: "ShaderOn")
             let progressValue = Double(countDone)
             if !didAnimateGaugeOnStartup && progressValue > 0 {
                 withAnimation(.spring(response: 0.55, dampingFraction: 0.5, blendDuration: 0.2)) {
@@ -156,6 +157,10 @@ struct Home: View {
             } else {
                 gaugeProgress = progressValue
             }
+        }
+        .refreshable {
+            subjectData.load()
+            plannerData.load()
         }
         
         
