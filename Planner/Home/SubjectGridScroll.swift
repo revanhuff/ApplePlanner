@@ -32,11 +32,17 @@ struct SubjectGridScroll: View {
                         content
                     }
                 }
-                //.padding(.leading, 100)
+                .padding(.trailing, 16)
             }
             
             ScrollView(.horizontal, showsIndicators: false) {
-                LazyHGrid(rows: [GridItem(.fixed(150), spacing: 0), GridItem(.fixed(200), spacing: 10)], spacing: 10) {
+                LazyHGrid(
+                    rows: [
+                        GridItem(.fixed(150), spacing: 10),
+                        GridItem(.fixed(150), spacing: 10)
+                    ],
+                    spacing: 10
+                ) {
                     ForEach(subjectData.subjects, id: \.id) { subject in
                         SubjectGrid(subject: subject)
                             .contentShape(Rectangle())
@@ -64,5 +70,5 @@ struct SubjectGridScroll: View {
 }
 
 #Preview {
-    SubjectGridScroll(subjectData: SubjectData())
+    SubjectGridScroll(subjectData: .preview)
 }

@@ -9,6 +9,8 @@ import SwiftUI
 
 struct Home: View {
     
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    
     @ObservedObject var subjectData: SubjectData
     @ObservedObject var plannerData: PlannerData
     @State private var isActive = false
@@ -88,16 +90,23 @@ struct Home: View {
                         }
                     }
                     
-                    Spacer()
+                    //Spacer()
                     
-                    ScheduleView(subjectData: subjectData)
-                        
-                    Spacer()
-                    
-                    SubjectGridScroll(subjectData: subjectData)
+                    if horizontalSizeClass == .regular {
+                        HStack(alignment: .top, spacing: 32) {
+                            ScheduleView(subjectData: subjectData)
+                            SubjectGridScroll(subjectData: subjectData)
+                        }
                         .padding(.top, 50)
+                    } else {
+                        VStack(spacing: 32) {
+                            ScheduleView(subjectData: subjectData)
+                            SubjectGridScroll(subjectData: subjectData)
+                        }
+                        .padding(.top, 50)
+                    }
                     
-                    Spacer()
+                    //Spacer()
                     /*HStack(spacing: 12) {
                         ColorPicker("Color A", selection: $backgroundColorA)
                             .labelsHidden()
@@ -154,7 +163,7 @@ struct Home: View {
 }
 
 #Preview {
-    Home(subjectData: SubjectData(), plannerData: PlannerData())
+    Home(subjectData: .preview, plannerData: PlannerData())
         .environmentObject(ColorPaletteManager())
 }
 

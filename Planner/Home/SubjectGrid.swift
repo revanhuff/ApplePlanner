@@ -23,9 +23,9 @@ struct SubjectGrid: View {
             }
             //.padding(.bottom, 4)
             
-            HStack {
+            HStack() {
                 Text(subject.name)
-                    .font(.title2)
+                    .font(.title3)
                     .fontWeight(.bold)
                     .padding(.leading, 13)
                     .lineLimit(1)
@@ -36,15 +36,16 @@ struct SubjectGrid: View {
             }
             
         }
-        .frame(width: 150, height: 125)
-        //.background(Color(subject.color))
+        .frame(width: 200, height: 150)
+        
         .shadow(radius: 5)
         //.glassEffect(.clear.tint(Color(subject.color).opacity(0.6)), in: .rect(cornerRadius: 35.0))
         .modifier { content in
             if #available(iOS 26, *) {
-                content.glassEffect(.clear.tint(Color(subject.color).opacity(0.6)), in: .rect(cornerRadius: 35.0))
+                content.glassEffect(.clear.tint(Color(subject.color).opacity(0.6)), in: .rect(cornerRadius: 25.0))
             } else {
-                content
+                content.background(Color(subject.color))
+                content.cornerRadius(25)
             }
         }
     }

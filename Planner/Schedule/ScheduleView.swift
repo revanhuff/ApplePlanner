@@ -30,28 +30,32 @@ struct ScheduleView: View {
     
     var body: some View {
         
-        Picker(selection: $currentDay, label: Text("Day")) {
-            Text("M").tag("Monday").fontWeight(.bold)
-            Text("T").tag("Tuesday").fontWeight(.bold)
-            Text("W").tag("Wednesday").fontWeight(.bold)
-            Text("Th").tag("Thursday").fontWeight(.bold)
-            Text("F").tag("Friday").fontWeight(.bold)
-            Text("S").tag("Saturday").fontWeight(.bold)
-            Text("Su").tag("Sunday").fontWeight(.bold)
-        }
-        .pickerStyle(.segmented)
-        .controlSize(.extraLarge)
-        
-        
-        ForEach(subjectData.subjects.indices, id: \.self) { subjectIdx in
-            let subject = subjectData.subjects[subjectIdx]
-            ForEach(filteredBlocks(for: subject), id: \.offset) { (schedIdx, scheduleBlock) in
-                ScheduleBlockView(
-                    scheduleBlock: $subjectData.subjects[subjectIdx].schedules[schedIdx],
-                    subject: subject
-                )
+        VStack {
+            Picker(selection: $currentDay, label: Text("Day")) {
+                Text("M").tag("Monday").fontWeight(.bold)
+                Text("T").tag("Tuesday").fontWeight(.bold)
+                Text("W").tag("Wednesday").fontWeight(.bold)
+                Text("Th").tag("Thursday").fontWeight(.bold)
+                Text("F").tag("Friday").fontWeight(.bold)
+                Text("S").tag("Saturday").fontWeight(.bold)
+                Text("Su").tag("Sunday").fontWeight(.bold)
+            }
+            .pickerStyle(.segmented)
+            .controlSize(.extraLarge)
+            
+            
+            ForEach(subjectData.subjects.indices, id: \.self) { subjectIdx in
+                let subject = subjectData.subjects[subjectIdx]
+                ForEach(filteredBlocks(for: subject), id: \.offset) { (schedIdx, scheduleBlock) in
+                    ScheduleBlockView(
+                        scheduleBlock: $subjectData.subjects[subjectIdx].schedules[schedIdx],
+                        subject: subject
+                    )
+                }
             }
         }
+        
+        
     }
 }
 
