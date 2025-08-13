@@ -57,9 +57,9 @@ struct Home: View {
                         HStack{
                             Spacer()
                             Gauge(value: gaugeProgress, in: 0...Double(totalCount)) {
-                                Text("Tasks Due")
+                                Text("Tasks Complete")
                                 //Text(Int(gaugeProgress), format: .number)
-                                Text("\(countNotStarted+countInProgress)/\(totalCount)")
+                                Text("\(countDone)/\(totalCount)")
                             } currentValueLabel: {
                                 //Text(Int(gaugeProgress), format: .number)
                                 Text("")
@@ -69,7 +69,7 @@ struct Home: View {
                                 //Text(String(totalCount))
                                 Text("")
                             }
-                            .tint(Gradient(colors: [.blue, .green, .pink]))
+                            .tint(Gradient(colors: [.purple, .blue]))
                             .gaugeStyle(.linearCapacity)
                             
                             Spacer()
@@ -122,7 +122,7 @@ struct Home: View {
         }
         .onAppear {
             isActive = true
-            let progressValue = Double(countNotStarted + countInProgress)
+            let progressValue = Double(countDone)
             if !didAnimateGaugeOnStartup && progressValue > 0 {
                 withAnimation(.spring(response: 0.55, dampingFraction: 0.5, blendDuration: 0.2)) {
                     gaugeProgress = progressValue
@@ -138,7 +138,7 @@ struct Home: View {
             didAnimateGaugeOnStartup = false
         }
         .onChange(of: plannerData.tasks) { _ in
-            let progressValue = Double(countNotStarted + countInProgress)
+            let progressValue = Double(countDone)
             if !didAnimateGaugeOnStartup && progressValue > 0 {
                 withAnimation(.spring(response: 0.55, dampingFraction: 0.5, blendDuration: 0.2)) {
                     gaugeProgress = progressValue
