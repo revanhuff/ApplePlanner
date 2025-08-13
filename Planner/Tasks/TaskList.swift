@@ -93,6 +93,10 @@ struct TaskList: View {
                     .scrollContentBackground(.hidden)
                     //.background(Color.white)
                     .navigationBarTitleDisplayMode(.inline)
+                    .refreshable {
+                        plannerData.load()
+                        subjectData.load()
+                    }
                     .toolbar {
                         ToolbarItem {
                             Button {

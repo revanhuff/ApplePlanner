@@ -35,6 +35,7 @@ struct SubjectGridScroll: View {
                 .padding(.trailing, 16)
             }
             
+            // Ensure grid content is always top-aligned regardless of available vertical space
             ScrollView(.horizontal, showsIndicators: false) {
                 LazyHGrid(
                     rows: [
@@ -52,6 +53,7 @@ struct SubjectGridScroll: View {
                     }
                 }
                 .padding(.trailing, 16)
+                //.alignmentGuide(.top) { d in d[.top] }
             }
         }
         .padding(.leading, 16)

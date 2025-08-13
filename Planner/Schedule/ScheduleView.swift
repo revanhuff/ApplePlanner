@@ -31,6 +31,16 @@ struct ScheduleView: View {
     var body: some View {
         
         VStack {
+            
+            HStack {
+                Text("Schedule")
+                    .font(.title)
+                    .fontWeight(.bold)
+                    .padding(.leading, 16)
+                Spacer()
+            }
+            
+            
             Picker(selection: $currentDay, label: Text("Day")) {
                 Text("M").tag("Monday").fontWeight(.bold)
                 Text("T").tag("Tuesday").fontWeight(.bold)
