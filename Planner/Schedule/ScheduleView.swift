@@ -12,20 +12,22 @@ struct ScheduleView: View {
     @ObservedObject var subjectData: SubjectData
     @State var currentDay: String = Date.now.formatted(.dateTime.weekday(.wide))
     
-    private func filteredBlocks(for subject: Subject) -> [(offset: Int, element: ScheduleBlock)] {
-        subject.schedules.enumerated()
-            .filter { $0.element.day == currentDay }
-            .sorted {
-                let lhs = $0.element.startTime
-                let rhs = $1.element.startTime
-                if let lHour = lhs.hour, let rHour = rhs.hour, lHour != rHour {
-                    return lHour < rHour
-                } else if let lMinute = lhs.minute, let rMinute = rhs.minute {
-                    return lMinute < rMinute
-                } else {
-                    return false
+    private var blocksForCurrentDay: [(subjectIdx: Int, schedIdx: Int, subject: Subject, block: ScheduleBlock)] {
+        var blocks: [(subjectIdx: Int, schedIdx: Int, subject: Subject, block: ScheduleBlock)] = []
+        for (subjectIdx, subject) in subjectData.subjects.enumerated() {
+            for (schedIdx, block) in subject.schedules.enumerated() {
+                if block.day == currentDay {
+                    blocks.append((subjectIdx, schedIdx, subject, block))
                 }
             }
+        }
+        return blocks.sorted {
+            guard
+                let lhsDate = Calendar.current.date(from: $0.block.startTime),
+                let rhsDate = Calendar.current.date(from: $1.block.startTime)
+            else { return false }
+            return lhsDate < rhsDate
+        }
     }
     
     var body: some View {
@@ -55,15 +57,12 @@ struct ScheduleView: View {
             .padding()
             
             
-            ForEach(subjectData.subjects.indices, id: \.self) { subjectIdx in
-                let subject = subjectData.subjects[subjectIdx]
-                ForEach(filteredBlocks(for: subject), id: \.offset) { (schedIdx, scheduleBlock) in
-                    ScheduleBlockView(
-                        scheduleBlock: $subjectData.subjects[subjectIdx].schedules[schedIdx],
-                        subject: subject
-                    )
-                    .padding(.bottom, 6)
-                }
+            ForEach(blocksForCurrentDay, id: \.block.id) { element in
+                ScheduleBlockView(
+                    scheduleBlock: $subjectData.subjects[element.subjectIdx].schedules[element.schedIdx],
+                    subject: element.subject
+                )
+                .padding(.bottom, 6)
             }
         }
         
