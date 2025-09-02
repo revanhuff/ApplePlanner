@@ -15,12 +15,17 @@ struct PlannerApp: App {
     @StateObject private var subjectData = SubjectData()
     @StateObject private var paletteManager = ColorPaletteManager()
     
+    @State private var needsOnboarding: Bool = !UserDefaults.standard.bool(forKey: "hasOnboarded")
+    
+    
     var body: some Scene {
         WindowGroup {
             MainView(plannerData: plannerData, subjectData: subjectData)
                 .task { plannerData.load() }
                 .task { subjectData.load() }
                 .environmentObject(paletteManager)
+                .fullScreenCover(isPresented: $needsOnboarding, content: { OnboardMain(needsOnboarding: $needsOnboarding).interactiveDismissDisabled(true) })
         }
     }
 }
+
