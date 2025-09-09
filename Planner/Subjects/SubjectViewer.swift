@@ -13,6 +13,7 @@ struct SubjectViewer: View {
     
     @State var isAddingNewSubject = false
     @State private var newSubject = Subject()
+    @State private var isNew = true
     
     @State var selection: Subject?
     
@@ -24,27 +25,33 @@ struct SubjectViewer: View {
             
             List(selection: $selection) {
                 ForEach(subjectData.subjects) { subject in
-                    Label {
-                        Text(subject.name)
-                            .swipeActions {
-                                Button(role: .destructive) {
-                                    subjectData.remove(subject)
-                                } label: {
-                                    Label("Delete", systemImage: "trash")
-                                }
-                            }
-                    } icon: {
-                        Image(systemName: subject.symbol)
-                            .foregroundStyle(Color(subject.color))
-                            .padding(.trailing, 15)
+                    Button {
+                        newSubject = subject
+                        isNew = false
+                        isAddingNewSubject = true
+                    } label: {
+                        Label {
+                            Text(subject.name)
+                        } icon: {
+                            Image(systemName: subject.symbol)
+                                .foregroundStyle(Color(subject.color))
+                                .padding(.trailing, 15)
+                        }
                     }
-                    
+                    .swipeActions {
+                        Button(role: .destructive) {
+                            subjectData.remove(subject)
+                        } label: {
+                            Label("Delete", systemImage: "trash")
+                        }
+                    }
                 }
             }
             .toolbar {
                 ToolbarItem {
                     Button {
                         newSubject = Subject()
+                        isNew = true
                         isAddingNewSubject = true
                     } label: {
                         Image(systemName: "plus")
@@ -53,7 +60,7 @@ struct SubjectViewer: View {
             }
             .sheet(isPresented: $isAddingNewSubject) {
                 NavigationStack {
-                    SubjectEditor(subject: $newSubject, isNew: true)
+                    SubjectEditor(subject: $newSubject, isNew: isNew)
                         .toolbar {
                             ToolbarItem(placement: .cancellationAction) {
                                 Button("Cancel") {
@@ -62,11 +69,17 @@ struct SubjectViewer: View {
                             }
                             ToolbarItem {
                                 Button {
-                                    subjectData.add(newSubject)
+                                    if isNew {
+                                        subjectData.add(newSubject)
+                                    } else {
+                                        if let idx = subjectData.subjects.firstIndex(where: { $0.id == newSubject.id }) {
+                                            subjectData.subjects[idx] = newSubject
+                                        }
+                                    }
                                     subjectData.save()
                                     isAddingNewSubject = false
                                 } label: {
-                                    Text("Add")
+                                    Text(isNew ? "Add" : "Save")
                                 }
                                 .disabled(newSubject.name.isEmpty)
                             }
