@@ -39,6 +39,7 @@ struct TaskList: View {
                         if isActive && shaderOn{
                             Color.white
                                 .fbmWarpingShader(colorA: palette.color1, colorB: palette.color2, colorC: palette.color3)
+                                .ignoresSafeArea()
                         }
                         
                     }
@@ -134,7 +135,10 @@ struct TaskList: View {
                 }
                 .background(Color.clear)
                 .navigationTitle("Planner")
-                .onAppear { isActive = true }
+                .onAppear {
+                    isActive = true
+                    shaderOn = UserDefaults.standard.bool(forKey: "ShaderOn")
+                }
                 .onDisappear { isActive = false }
             } detail: {
                 
@@ -142,6 +146,7 @@ struct TaskList: View {
                     if shaderOn {
                         Color.white
                             .fbmWarpingShader(colorA: palette.color1, colorB: palette.color2, colorC: palette.color3)
+                            .ignoresSafeArea()
                     }
                     
                     if let task = selection, let taskBinding = plannerData.getBindingToTask(task) {

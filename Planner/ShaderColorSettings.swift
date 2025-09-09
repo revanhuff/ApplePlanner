@@ -51,20 +51,24 @@ struct ShaderColorSettings: View {
             Form {
                 
                 Toggle(isOn: $shaderOn) {
-                    Text("Enable Shader")
+                    Text("Enable Color Background")
                 }
                 
-                Picker("Color Palette", selection: $selectedPalette) {
-                    ForEach(paletteNames, id: \.self) { name in
-                        Text(name)
+                if(shaderOn)
+                {
+                    Picker("Color Palette", selection: $selectedPalette) {
+                        ForEach(paletteNames, id: \.self) { name in
+                            Text(name)
+                        }
                     }
+                    .pickerStyle(.inline)
+                    
+                    shaderPreview(colorA: $colorA, colorB: $colorB, colorC: $colorC)
                 }
-                .pickerStyle(.inline)
                 
-                shaderPreview(colorA: $colorA, colorB: $colorB, colorC: $colorC)
                 
             }
-            .navigationTitle("Color")
+            .navigationTitle("Settings")
             .onChange(of: shaderOn) { newValue in
                 UserDefaults.standard.set(newValue, forKey: "ShaderOn")
             }
