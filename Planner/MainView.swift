@@ -32,10 +32,10 @@ struct MainView: View {
                         .onChange(of: subjectData.subjects) { subjectData.save() }
                 }
                 
-                Tab("Notes", systemImage: "note.text") {
+                /*Tab("Notes", systemImage: "note.text") {
                     Text("Not yet implemented.")
                     //ScheduleView(subjectData: subjectData)
-                }
+                }*/
                 Tab("Settings", systemImage: "gear") {
                     ShaderColorSettings()
                 }

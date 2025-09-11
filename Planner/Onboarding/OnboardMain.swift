@@ -19,20 +19,22 @@ struct OnboardMain: View {
                 VStack(spacing: 24) {
                     Image(systemName: "star.circle.fill")
                         .resizable()
+                        .scaledToFit()
                         .frame(width: 80, height: 80)
                         .foregroundColor(.accentColor)
                     Text("Welcome to Planner!")
                         .font(.largeTitle)
                         .bold()
-                    Text("Let's quickly go over a few things!")
+                    Text("Built by students for students.")
                         .multilineTextAlignment(.center)
                 }
                 .tag(0)
                 
-                // Page 2: Task Completion Gauge
+                //Page 2: Adding new subjects.
                 VStack(spacing: 24) {
                     Image(systemName: "pencil.circle")
                         .resizable()
+                        .scaledToFit()
                         .frame(width: 70, height: 70)
                         .foregroundColor(.purple)
                     Text("Adding New Subjects")
@@ -47,6 +49,7 @@ struct OnboardMain: View {
                 VStack(spacing: 24) {
                     Image(systemName: "square.grid.2x2.fill")
                         .resizable()
+                        .scaledToFit()
                         .frame(width: 70, height: 70)
                         .foregroundColor(.blue)
                     Text("Adding your schedule")
@@ -67,6 +70,7 @@ struct OnboardMain: View {
                 VStack(spacing: 24) {
                     Image(systemName: "icloud")
                         .resizable()
+                        .scaledToFit()
                         .frame(width: 70, height: 70)
                         .foregroundColor(.mint)
                     Text("iCloud Support")
@@ -81,6 +85,7 @@ struct OnboardMain: View {
                 VStack(spacing: 24) {
                     Image(systemName: "hand.tap.fill")
                         .resizable()
+                        .scaledToFit()
                         .frame(width: 70, height: 70)
                         .foregroundColor(.orange)
                     Text("You're Ready!")

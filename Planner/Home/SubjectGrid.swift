@@ -42,7 +42,7 @@ struct SubjectGrid: View {
         //.glassEffect(.clear.tint(Color(subject.color).opacity(0.6)), in: .rect(cornerRadius: 35.0))
         .modifier { content in
             if #available(iOS 26, *) {
-                content.glassEffect(.clear.tint(Color(subject.color).opacity(0.6)), in: .rect(cornerRadius: 25.0))
+                content.glassEffect(.clear.tint(Color(subject.color).opacity(0.6)), in: .rect(cornerRadius: 30.0))
             } else {
                 content.background(Color(subject.color))
                 content.cornerRadius(25)
