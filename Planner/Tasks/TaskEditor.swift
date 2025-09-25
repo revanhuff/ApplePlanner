@@ -46,11 +46,13 @@ struct TaskEditor: View {
                                     task.symbol = matchedSubject.symbol
                                     task.color = matchedSubject.color
                                 }
-                            })) {
+                            }))
+                        {
                             ForEach(subjectData.subjects.map(\.name), id: \.self) { name in
                                 Text(name).tag(name)
                             }
                         }
+                        .pickerStyle(.wheel)
                         
                         Button{
                             isAddingSubject = true

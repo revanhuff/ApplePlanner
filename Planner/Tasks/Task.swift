@@ -19,7 +19,7 @@ struct Task: Identifiable, Hashable, Codable
     var notes = ""
     var notify1Hour: Bool = false
     var notify2Hour: Bool = false
-    var notify1Day: Bool = false
+    var notify1Day: Bool = true
     var notify2Day: Bool = false
     var notify1Week: Bool = false
     
