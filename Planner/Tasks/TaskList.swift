@@ -59,12 +59,29 @@ struct TaskList: View {
                                 ForEach(incompleteTasksByPeriod[period] ?? [], id: \.id) { task in
                                     TaskRow(task: task)
                                         .tag(task)
-                                        .swipeActions {
+                                        .swipeActions(edge: .trailing) {
                                             Button(role: .destructive) {
                                                 plannerData.remove(task)
                                             } label: {
                                                 Label("Delete", systemImage: "trash")
                                             }
+                                        }
+                                        .swipeActions(edge: .leading) {
+                                            
+                                            Button() {
+                                                //task.status = "Complete"
+                                                plannerData.markComplete(task)
+                                            } label: {
+                                                Label("", systemImage: "checkmark")
+                                            }
+                                            .tint(.green)
+                                            
+                                            Button() {
+                                                plannerData.markInProgress(task)
+                                            } label: {
+                                                Label("", systemImage: "progress.indicator")
+                                            }
+                                            .tint(.yellow)
                                         }
                                 }
                             }, header: {

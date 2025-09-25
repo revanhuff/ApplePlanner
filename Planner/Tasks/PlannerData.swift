@@ -30,6 +30,21 @@ class PlannerData: ObservableObject
         return ids
     }
     
+        func markComplete(_ task: Task) {
+            if let idx = tasks.firstIndex(where: { $0.id == task.id }) {
+                tasks[idx].status = "Complete"
+                // persist if needed
+            }
+        }
+    
+        func markInProgress(_ task: Task) {
+            if let idx = tasks.firstIndex(where: { $0.id == task.id }) {
+                tasks[idx].status = "In Progress"
+                // persist if needed
+            }
+        }
+    
+    
     func add(_ task: Task){
         tasks.append(task)
         
